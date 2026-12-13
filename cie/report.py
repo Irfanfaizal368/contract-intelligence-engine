@@ -29,7 +29,7 @@ ANCHORS = {
     "termination_convenience": r"(?=.*terminat)(?=.*(convenience|without cause|for any reason|at any time|"
     r"for no reason|in its (sole )?discretion))",
     "governing_law": r"\b(govern\w*|laws of|construed)\b",
-    "liability_cap": r"(?=.*liab)(?=.*\b(limit\w*|exceed\w*|cap|maximum|aggregate|in no event)\b)",
+    "liability_cap": r"^(?!.*\binsur)(?=.*liab)(?=.*\b(limit\w*|exceed\w*|cap|maximum|aggregate|in no event)\b)",
     "uncapped_liability": r"(?=.*\b(liab\w*|limit\w*)\b)(?=.*\b(not apply|except\w*|exclud\w*|unlimited|"
     r"notwithstanding)\b)",
     "anti_assignment": r"\b(assign\w*|transfer\w*)\b",
