@@ -163,7 +163,7 @@ class Engine:
                 result.mode = "extractive"
 
         if result.mode == "extractive":
-            result.answer, result.citations = self._extractive(question, hits, filenames)
+            result.answer, result.citations = (NOT_FOUND_ANSWER, []) if weak else self._extractive(question, hits, filenames)
             result.found = bool(result.citations)
             if not result.found:
                 warnings.append("No retrieved clause is a strong match for this question.")
