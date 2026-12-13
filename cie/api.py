@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from dataclasses import asdict
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import APIRouter, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -18,6 +18,7 @@ from . import __version__
 from .config import get_settings
 from .errors import CIEError, RateLimited
 from .service import Engine
+from .store import Store
 
 log = logging.getLogger("cie")
 STATIC = Path(__file__).parent / "static"
@@ -50,11 +51,16 @@ def error(status: int, code: str, message: str, request_id: str | None = None) -
 
 
 def create_app(engine: Engine | None = None) -> FastAPI:
+    settings = engine.settings if engine is not None else get_settings()
+    writes = APIRouter()
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        if app.state.engine is None:
-            app.state.engine = Engine(get_settings())
-        if app.state.engine.settings.preload_samples:
+        if settings.samples_only:
+            app.state.engine = Engine(settings, store=Store(":memory:"))
+        elif app.state.engine is None:
+            app.state.engine = Engine(settings)
+        if settings.preload_samples or settings.samples_only:
             for f in sorted(SAMPLES.glob("*")):
                 if f.suffix in (".pdf", ".docx", ".txt"):
                     app.state.engine.ingest(f.name, f.read_bytes())
@@ -126,9 +132,9 @@ def create_app(engine: Engine | None = None) -> FastAPI:
 
     @app.get("/health")
     def health(request: Request):
-        return eng(request).health()
+        return {**eng(request).health(), "samples_only": settings.samples_only}
 
-    @app.post("/documents", status_code=201)
+    @writes.post("/documents", status_code=201)
     async def upload(request: Request, file: UploadFile = File(...)):
         limit = eng(request).settings.max_upload_mb * 1024 * 1024
         data = await file.read(limit + 1)
@@ -158,9 +164,12 @@ def create_app(engine: Engine | None = None) -> FastAPI:
             return error(404, "not_found", f"Document '{doc_id}' not found.", request.state.request_id)
         return [asdict(c) for c in e.store.chunks_for(doc_id)]
 
-    @app.delete("/documents/{doc_id}", status_code=204)
+    @writes.delete("/documents/{doc_id}", status_code=204)
     def delete_document(doc_id: str, request: Request):
         eng(request).delete(doc_id)
+
+    if not settings.samples_only:
+        app.include_router(writes)
 
     @app.post("/search")
     def search(body: SearchRequest, request: Request):

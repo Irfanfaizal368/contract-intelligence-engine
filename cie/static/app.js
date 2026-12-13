@@ -20,21 +20,24 @@ async function api(path, opts = {}) {
 async function refreshHealth() {
   try {
     const h = await api("/health");
+    $(".upload").hidden = h.samples_only;
+    $("#demo-note").hidden = !h.samples_only;
+    $("#upload-msg").hidden = h.samples_only;
     $("#status").textContent = `${h.documents} contract(s) · ${h.chunks} clauses · answers: ${h.llm} · dense: ${h.dense_retrieval ? "on" : "off"} · rerank: ${h.reranker ? "on" : "off"}`;
-  } catch { $("#status").textContent = "server unreachable"; }
+    return h.samples_only;
+  } catch { $("#status").textContent = "server unreachable"; return true; }
 }
 
 async function refreshDocs() {
-  const docs = await api("/documents");
+  const [docs, samplesOnly] = await Promise.all([api("/documents"), refreshHealth()]);
   $("#docs").innerHTML = docs.length ? docs.map((d) => `
     <li><input type="checkbox" class="doc-check" value="${d.id}" aria-label="Use ${esc(d.filename)}">
       <span class="name">${esc(d.filename)}<span class="sub">${d.page_count} page(s) · ${d.chunk_count} clauses${d.warnings.length ? " · ⚠ " + esc(d.warnings.join(" ")) : ""}</span></span>
       <button title="Risk report" class="rep" data-rep="${d.id}">report</button>
-      <button title="Delete" data-del="${d.id}">×</button></li>`).join("") : '<li class="hint">No contracts yet. Upload one to start.</li>';
+      ${samplesOnly ? "" : `<button title="Delete" data-del="${d.id}">×</button>`}</li>`).join("") : '<li class="hint">No contracts yet. Upload one to start.</li>';
   const sel = $("#report-doc"), cur = sel.value;
   sel.innerHTML = docs.map((d) => `<option value="${d.id}">${esc(d.filename)}</option>`).join("");
   if (docs.some((d) => d.id === cur)) sel.value = cur;
-  refreshHealth();
 }
 
 $("#docs").addEventListener("click", async (e) => {

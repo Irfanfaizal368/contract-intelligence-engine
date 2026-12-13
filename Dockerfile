@@ -8,9 +8,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY cie ./cie
 COPY samples ./samples
-# Bake the local embedding and reranking models into the image.
+# Render supplies the runtime flags as build arguments too.
+ARG CIE_USE_DENSE=true
+ARG CIE_USE_RERANKER=true
 RUN python -c "from cie.config import Settings as S; from cie.models_ml import Embedder, Reranker; \
-s=S(); assert Embedder(s.embedding_model).available and Reranker(s.reranker_model).available"
+s=S(); assert not s.use_dense or Embedder(s.embedding_model).available; \
+assert not s.use_reranker or Reranker(s.reranker_model).available"
 
 RUN mkdir -p /data && chmod 777 /data
 VOLUME /data

@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     trust_proxy: bool = False
     # Ingest samples/ at startup so a fresh deployment has contracts to try.
     preload_samples: bool = False
+    samples_only: bool = False
 
     openai_api_key: str | None = None
     anthropic_api_key: str | None = None

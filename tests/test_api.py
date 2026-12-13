@@ -109,3 +109,24 @@ def test_preload_samples(settings):
     settings.preload_samples = True
     with TestClient(create_app(Engine(settings, llm=None, store=Store(":memory:")))) as c:
         assert len(c.get("/documents").json()) == 4
+
+
+def test_sample_demo_isolated_and_read_only(settings):
+    from fastapi.testclient import TestClient
+
+    from cie.api import create_app
+    from cie.service import Engine
+
+    settings.llm_provider = "extractive"
+    local = Engine(settings)
+    old, _ = local.ingest("private.txt", (SAMPLES / "lohas_supply_contract.txt").read_bytes())
+    settings.samples_only = True
+    with TestClient(create_app(local)) as c:
+        assert c.get("/health").json()["samples_only"]
+        docs = c.get("/documents").json()
+        assert len(docs) == 4 and old.id not in {d["id"] for d in docs}
+        assert c.get(f"/documents/{old.id}").status_code == 404
+        assert upload(c, "lohas_supply_contract.txt").status_code == 405
+        assert c.delete(f"/documents/{docs[0]['id']}").status_code == 405
+        assert len(c.get(f"/documents/{docs[0]['id']}/report").json()["items"]) == 16
+        assert c.post("/ask", json={"question": "What is the governing law?"}).status_code == 200
