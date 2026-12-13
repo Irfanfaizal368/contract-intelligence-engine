@@ -221,7 +221,7 @@ def extractive_answer(
                 and not INJECTION_PATTERNS.search(sent)
                 and (require is None or require.search(sent))
             ):
-                candidates.append((sid, h, sent.strip(), start, rank))
+                candidates.append((sid, h, sent.strip(), start + len(sent) - len(sent.lstrip()), rank))
     if not candidates:
         return "", []
     if scorer is not None:
