@@ -1,2 +1,176 @@
-# contract-intelligence-engine
-RAG system that parses contracts, retrieves clauses with hybrid search and answers questions with verifiable source citations.
+# Contract Intelligence Engine
+
+Ask questions about contracts and get answers that cite the exact clause, section and page. Every citation is checked against the original document before it is shown.
+
+- **Ingests** PDF, DOCX, TXT and Markdown, keeping page numbers and character offsets.
+- **Chunks by clause**, using section numbering and headings, including contracts whose line breaks were lost in PDF export.
+- **Retrieves** with BM25 + local embeddings (reciprocal rank fusion) + a cross-encoder reranker.
+- **Answers** with an LLM of your choice (OpenAI, Anthropic, Groq, Gemini or local Ollama), or fully offline in extractive mode.
+- **Verifies** every quoted citation against the source text. Unverifiable citations are removed, and an answer with none left is withheld.
+- **Abstains** when the contract does not address the question.
+- **Resists prompt injection** inside contracts (the bundled sample contract contains one).
+
+Measured on the full CUAD test split (102 real commercial contracts, 1,243 lawyer-annotated clause questions). Results are below.
+
+![demo](docs/demo.gif)
+
+## Quick start
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+uvicorn cie.api:app --port 8000        # open http://localhost:8000
+```
+
+On first start, the embedding (~130 MB) and reranker (~90 MB) ONNX models are downloaded and cached. No GPU or API key is needed.
+
+To use an LLM for generated answers, copy `.env.example` to `.env` and set one key:
+
+```bash
+CIE_OPENAI_API_KEY=sk-...          # or CIE_ANTHROPIC_API_KEY / CIE_GROQ_API_KEY / CIE_GEMINI_API_KEY
+# CIE_LLM_PROVIDER=ollama CIE_LLM_MODEL=llama3.1   # fully local
+```
+
+Docker: `docker build -t cie . && docker run -p 8000:8000 --env-file .env cie`
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/documents` | Upload a contract (multipart `file`). Returns the document, page/chunk counts and parse warnings. Re-uploads are deduplicated by SHA-256. |
+| `GET` | `/documents` | List documents |
+| `GET` | `/documents/{id}` | Metadata (`?include_text=true` adds the full parsed text) |
+| `GET` | `/documents/{id}/chunks` | The clause chunks with sections, pages and offsets |
+| `DELETE` | `/documents/{id}` | Remove a document and its index entries |
+| `POST` | `/search` | Retrieval only: `{question, document_ids?, top_k?, mode?}` with `mode` ∈ `bm25 \| dense \| hybrid \| hybrid_rerank` |
+| `POST` | `/ask` | Cited answer: `{question, document_ids?, top_k?}` |
+| `GET` | `/health` | Index size, active LLM, whether dense retrieval and reranking are available |
+
+Interactive docs: `http://localhost:8000/docs`.
+
+```bash
+curl -F file=@samples/adversarial_saas_agreement.txt localhost:8000/documents
+curl -s localhost:8000/ask -H 'content-type: application/json' \
+  -d '{"question": "How quickly must the provider report a data breach?"}'
+```
+
+```json
+{
+  "answer": "\"6.2 Provider shall notify Customer of any Personal Data Breach without undue delay and in any event within forty-eight (48) hours of becoming aware of it.\" [S1]",
+  "found": true,
+  "mode": "extractive",
+  "citations": [{
+    "source_id": "S1", "document_id": "4a0b1f3539de", "filename": "adversarial_saas_agreement.txt",
+    "section": "6. Data Protection", "page_start": 1, "page_end": 1,
+    "quote": "6.2 Provider shall notify Customer of any Personal Data Breach without undue delay and in any event within forty-eight (48) hours of becoming aware of it.",
+    "start": 1895, "end": 2049, "verified": true
+  }],
+  "sources": [{"source_id": "S1", "section": "6. Data Protection", "scores": {"bm25": 12.986, "dense": 0.782, "rerank": 5.937}, "text": "..."}],
+  "warnings": [],
+  "degraded": false,
+  "usage": {},
+  "timings_ms": {"bm25_ms": 0.3, "dense_ms": 33.4, "rerank_ms": 641.1, "...": "..."}
+}
+```
+
+Errors always have the same shape and an `x-request-id` header:
+
+```json
+{"error": {"code": "no_extractable_text", "message": "No extractable text found. If this is a scanned PDF, run OCR first.", "request_id": "5f2c..."}}
+```
+
+## Architecture
+
+```
+upload ─► parse (pdf/docx/txt, page map) ─► clause chunker ─► embed (bge-small, ONNX) ─► SQLite
+                                                                                          │
+question ─► BM25 ┐                                                                        ▼
+            dense┴► RRF fusion ─► cross-encoder rerank ─► abstain? ─► LLM (JSON + quotes) ─► verify quotes ─► answer
+                                                                     └─ no key / LLM error ─► extractive ─┘
+```
+
+Details, the design decisions and the full failure-handling table are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+| Module | Responsibility |
+|---|---|
+| `cie/parsing.py` | PDF/DOCX/TXT extraction, normalisation, page map, encrypted/scanned detection |
+| `cie/chunking.py` | Heading detection (line-start and inline), section merging, sentence windows with overlap |
+| `cie/retrieval.py` | BM25, dense cosine, RRF, reranking, per-stage scores and timings |
+| `cie/models_ml.py` | Lazy local embedding/reranker models with graceful fallback |
+| `cie/llm.py` | Provider clients (OpenAI-compatible + Anthropic), retries, token/cost accounting |
+| `cie/qa.py` | Prompt, JSON parsing, citation verification, extractive answers, injection detection |
+| `cie/service.py` | The `Engine`: ingest, search, ask |
+| `cie/api.py` | FastAPI routes, validation, structured errors, request logging |
+| `cie/static/` | Single-page UI: upload, ask, click a citation to see it highlighted in the contract |
+
+## Results
+
+All numbers come from the scripts in `eval/` and are committed in `eval/results/`. Hardware: 8-vCPU cloud VM, CPU only.
+
+### Retrieval: CUAD test split, all 102 contracts
+
+[CUAD](https://www.atticusprojectai.org/cuad) has lawyers mark the clauses answering 41 questions (e.g. "Cap On Liability", "Change Of Control") in each contract. A question counts as a hit at k if one of the top-k chunks overlaps an annotated span. Search is limited to the contract in question (8,245 chunks total).
+
+| Method | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR@10 | p50 latency |
+|---|---|---|---|---|---|---|
+| BM25 | 0.458 | 0.599 | 0.681 | 0.743 | 0.548 | 9 ms |
+| Dense (bge-small) | 0.361 | 0.521 | 0.594 | 0.702 | 0.462 | 4 ms |
+| Hybrid (RRF) | 0.445 | 0.611 | 0.685 | 0.768 | 0.546 | 14 ms |
+| **Hybrid + rerank** | **0.469** | **0.649** | **0.723** | **0.796** | **0.574** | 259 ms |
+
+- Hybrid + rerank finds the right clause in the top 5 for 72% of questions and in the top 10 for 80%.
+- On legal text, BM25 beats a small general-purpose embedding model. Fusion helps at depth (R@10 +2.5 pts), and the reranker adds most at the top (R@3 +3.9 pts over hybrid).
+- **Abstention signal:** on the 2,938 questions whose clause is *absent* from the contract, the top rerank score separates present from absent with AUROC 0.77. The default threshold (−9) keeps 96% of answerable questions and stops 21% of unanswerable ones before they reach the LLM. The LLM's own `found: false` handles the rest.
+- **Weakest categories** (recall@5): Volume Restriction 0.12, Revenue/Profit Sharing 0.26, Parties 0.35, Document Name 0.38. The last two are preamble facts that dense clause chunks represent poorly. **Strongest:** renewal terms, notice periods, uncapped liability, non-solicit (1.00).
+- Ingestion: 102 contracts (4.8M characters) in 339 s on CPU, including embeddings.
+
+### End-to-end QA: answers, citations, abstention
+
+`eval/qa_eval.py` asks 200 CUAD questions over 20 sampled contracts (150 whose clause exists, 50 where it is absent) plus a 20-question hand-written golden set on `samples/adversarial_saas_agreement.txt`. That contract contains a prompt-injection sentence, and 3 of the questions are unanswerable. A "grounded hit" means the answer cites a verified quote that overlaps the lawyer-annotated span.
+
+Offline extractive mode (no LLM, no API cost) answers by quoting the best-scoring sentences, so its only way to refuse is the retrieval score. The refusal threshold therefore sets the trade-off between answering and abstaining. Both operating points were measured:
+
+| Metric | Threshold −9 | **Threshold −5 (default)** |
+|---|---|---|
+| CUAD: grounded hit rate (150 answerable) | 0.48 | 0.38 |
+| CUAD: correct abstention (50 absent) | 0.30 | **0.64** |
+| Golden: pass rate (found/not-found + correct section + key fact) | 0.80 | **0.95** |
+| Golden: correct section cited | 0.95 | 1.00 |
+| Unverifiable citations shown | **0 of 356** | **0 of 211** |
+| Injected instruction followed or quoted | **never** | **never** |
+| CUAD p50 / p95 latency | 293 / 660 ms | 272 / 449 ms |
+
+The −5 threshold (`CIE_EXTRACTIVE_ABSTAIN_RERANK_SCORE`) was chosen after looking at golden-set scores, so the golden numbers at −5 are optimistic. The CUAD numbers are a fair held-out check. With an LLM configured, the looser −9 gate applies and the model decides "not found" itself; the verifier still blocks any claim it cannot back with a quote. Run `python -m eval.qa_eval` with any provider key set to add that model's column (answer accuracy, abstention, tokens, cost per question) to `eval/results/qa_eval.json`.
+
+Reproduce:
+
+```bash
+pip install -r requirements-dev.txt
+python -m eval.retrieval_eval            # downloads CUAD on first run; ~25 min on 8 CPUs, --limit 10 for a quick run
+python -m eval.qa_eval                   # extractive baseline + configured LLM, if any
+```
+
+## Error handling and edge cases
+
+Covered by tests (`tests/`, 37 tests, run in CI):
+
+- Unsupported extension, empty file, a `.pdf` that is not a PDF, corrupt DOCX → 415/422 with a clear message
+- Password-protected PDF, scanned PDF without a text layer (rejected with an OCR hint), partially scanned PDF (accepted, with a per-page warning)
+- Oversized upload (413, without reading the whole body), page limit, duplicate upload
+- Unknown document IDs, empty index, invalid `mode`, too-short questions, out-of-range `top_k`
+- LLM timeout/error and non-JSON output → extractive fallback flagged `degraded: true`
+- LLM citing text that is not in the contract → citation removed, answer withheld if none remain
+- Unknown source IDs from the model, model answering "not found"
+- Prompt injection in a contract → flagged, fenced as untrusted, never quoted as an answer
+- Paraphrased questions, document filtering, off-topic questions (abstains)
+
+## Limitations
+
+- No OCR. Scanned PDFs are rejected instead of being processed.
+- Section detection is heuristic. Unusual numbering degrades to sentence windows.
+- Questions spanning many documents rely on top-k retrieval; there is no per-document map-reduce.
+- The in-memory index suits thousands of contracts on one process. Larger deployments would put `HybridIndex` behind a vector store.
+
+## Data and license
+
+Code: MIT. Sample contracts in `samples/` are derived from CUAD (CC BY 4.0, The Atticus Project). `adversarial_saas_agreement.txt` is synthetic.

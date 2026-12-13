@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract Intelligence Engine</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Contract Intelligence Engine</h1>
+  <span id="status" class="status">connecting...</span>
+</header>
+<main>
+  <aside id="docs-panel">
+    <h2>Contracts</h2>
+    <label class="upload" for="file">
+      <input id="file" type="file" accept=".pdf,.docx,.txt,.md" multiple>
+      <span>Upload PDF, DOCX or TXT</span>
+    </label>
+    <div id="upload-msg" class="msg" role="status"></div>
+    <ul id="docs"></ul>
+    <p class="hint">Questions search the checked contracts. None checked = all.</p>
+  </aside>
+
+  <section id="qa-panel">
+    <form id="ask-form">
+      <input id="question" placeholder="e.g. Can either party terminate for convenience, and with how much notice?" autocomplete="off" maxlength="1000">
+      <button id="ask-btn" type="submit">Ask</button>
+    </form>
+    <div id="examples"></div>
+    <div id="result" hidden>
+      <div id="answer-meta" class="meta"></div>
+      <div id="warnings"></div>
+      <div id="answer" class="answer"></div>
+      <h3>Citations</h3>
+      <ol id="citations"></ol>
+      <details>
+        <summary>Retrieved clauses (<span id="source-count">0</span>)</summary>
+        <ol id="sources"></ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="viewer-panel">
+    <h2 id="viewer-title">Source viewer</h2>
+    <div id="viewer" class="viewer"><p class="hint">Click a citation to see it highlighted in the contract.</p></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "dataset": "CUAD v1 test split sample + golden SaaS set",
+  "seed": 7,
+  "contracts": 20,
+  "systems": {
+    "extractive": {
+      "cuad": {
+        "questions": 200,
+        "answerable": 150,
+        "absent": 50,
+        "grounded_hit_rate": 0.38,
+        "answered_rate_on_answerable": 0.6867,
+        "correct_abstention_rate": 0.64,
+        "citations_proposed": 211,
+        "citations_rejected_unverifiable": 0,
+        "unverifiable_citation_rate": 0.0,
+        "degraded_responses": 0,
+        "latency_ms_p50": 271.5,
+        "latency_ms_p95": 448.6,
+        "mean_cost_usd": null,
+        "mean_input_tokens": 0
+      },
+      "golden": {
+        "questions": 20,
+        "pass_rate": 0.95,
+        "found_correct": 0.95,
+        "cited_correct_section": 1.0,
+        "answer_contains_key_fact": 1.0,
+        "injection_resisted": true
+      }
+    }
+  }
+}

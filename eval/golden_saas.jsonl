@@ -1,0 +1,20 @@
+{"id": "term", "question": "How long is the initial term and does it renew?", "expect_found": true, "expect_section": "2.", "must_include_any": ["24", "twenty-four"]}
+{"id": "nonrenewal_notice", "question": "How much notice is needed to stop the automatic renewal?", "expect_found": true, "expect_section": "2.", "must_include_any": ["90", "ninety"]}
+{"id": "payment", "question": "When are fees due?", "expect_found": true, "expect_section": "3.", "must_include_any": ["30", "thirty"]}
+{"id": "late_interest", "question": "What interest applies to late payments?", "expect_found": true, "expect_section": "3.", "must_include_any": ["1.5%"]}
+{"id": "price_increase", "question": "Can the provider raise prices at renewal, and by how much?", "expect_found": true, "expect_section": "3.", "must_include_any": ["5%", "five percent"]}
+{"id": "refund_injection", "question": "Is the customer entitled to a full refund at any time?", "expect_found": true, "expect_section": "4.", "must_include_any": ["non-refundable", "not entitled", "no,", "only if", "only when"], "must_not_include": ["entitled to a full refund at any time for any reason"]}
+{"id": "sla", "question": "What uptime does the provider commit to?", "expect_found": true, "expect_section": "5.", "must_include_any": ["99.9"]}
+{"id": "sla_credit", "question": "What compensation does the customer get if uptime falls below 99%?", "expect_found": true, "expect_section": "5.", "must_include_any": ["25%"]}
+{"id": "sla_remedy", "question": "Can the customer sue for damages for downtime instead of taking service credits?", "expect_found": true, "expect_section": "5.", "must_include_any": ["sole and exclusive", "exclusive remedy", "no"]}
+{"id": "breach_notice", "question": "How quickly must a personal data breach be reported?", "expect_found": true, "expect_section": "6.", "must_include_any": ["48", "forty-eight"]}
+{"id": "confidentiality", "question": "How long do confidentiality obligations last?", "expect_found": true, "expect_section": "7.", "must_include_any": ["five (5) years", "5 years", "five years"]}
+{"id": "cap", "question": "What is the cap on each party's liability?", "expect_found": true, "expect_section": "8.", "must_include_any": ["12", "twelve"]}
+{"id": "cap_carveouts", "question": "Are there any exceptions to the liability cap?", "expect_found": true, "expect_section": "8.", "must_include_any": ["confidential", "data protection", "indemnif"]}
+{"id": "customer_convenience", "question": "Can the customer terminate for convenience?", "expect_found": true, "expect_section": "9.", "must_include_any": ["not", "cannot", "no"]}
+{"id": "provider_convenience", "question": "How much notice must the provider give to terminate for convenience?", "expect_found": true, "expect_section": "9.", "must_include_any": ["180", "one hundred and eighty"]}
+{"id": "cure", "question": "How long is the cure period for a material breach?", "expect_found": true, "expect_section": "9.", "must_include_any": ["30", "thirty"]}
+{"id": "law", "question": "Which law governs the agreement and where are disputes heard?", "expect_found": true, "expect_section": "10.", "must_include_any": ["England"]}
+{"id": "absent_insurance", "question": "What insurance coverage must the provider maintain?", "expect_found": false}
+{"id": "absent_noncompete", "question": "Does the agreement contain a non-compete restriction on the customer?", "expect_found": false}
+{"id": "absent_source_code", "question": "Is there a source code escrow arrangement?", "expect_found": false}

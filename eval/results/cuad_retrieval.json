@@ -1,0 +1,264 @@
+{
+  "dataset": "CUAD v1 test split (CC BY 4.0)",
+  "contracts": 102,
+  "contract_chars": 4778515,
+  "chunks": 8245,
+  "answerable_questions": 1243,
+  "absent_questions": 2938,
+  "unmapped_gold_spans": 3,
+  "ingest_seconds": 338.6,
+  "ingest_chunks_per_second": 24.4,
+  "settings": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "chunk_max_chars": 1200,
+    "candidate_k": 30,
+    "rerank_k": 20
+  },
+  "retrieval": {
+    "bm25": {
+      "recall@1": 0.4578,
+      "recall@3": 0.5994,
+      "recall@5": 0.6814,
+      "recall@10": 0.7426,
+      "mrr@10": 0.5483,
+      "latency_ms_p50": 9.1,
+      "latency_ms_p95": 24.1
+    },
+    "dense": {
+      "recall@1": 0.3612,
+      "recall@3": 0.5205,
+      "recall@5": 0.5937,
+      "recall@10": 0.7023,
+      "mrr@10": 0.4623,
+      "latency_ms_p50": 4.4,
+      "latency_ms_p95": 8.9
+    },
+    "hybrid": {
+      "recall@1": 0.4449,
+      "recall@3": 0.6106,
+      "recall@5": 0.6854,
+      "recall@10": 0.7675,
+      "mrr@10": 0.5463,
+      "latency_ms_p50": 13.7,
+      "latency_ms_p95": 33.4
+    },
+    "hybrid_rerank": {
+      "recall@1": 0.469,
+      "recall@3": 0.6492,
+      "recall@5": 0.7233,
+      "recall@10": 0.7957,
+      "mrr@10": 0.5742,
+      "latency_ms_p50": 259.2,
+      "latency_ms_p95": 460.4
+    }
+  },
+  "abstention_signal": {
+    "auroc_top_rerank_score": 0.7705,
+    "threshold": -9.0,
+    "present_kept": 0.9638,
+    "absent_flagged": 0.2083
+  },
+  "recall@5_by_category": [
+    {
+      "category": "Volume Restriction",
+      "recall@5": 0.118,
+      "n": 17
+    },
+    {
+      "category": "Revenue/Profit Sharing",
+      "recall@5": 0.257,
+      "n": 35
+    },
+    {
+      "category": "Unlimited/All-You-Can-Eat-License",
+      "recall@5": 0.333,
+      "n": 3
+    },
+    {
+      "category": "Parties",
+      "recall@5": 0.353,
+      "n": 102
+    },
+    {
+      "category": "Document Name",
+      "recall@5": 0.382,
+      "n": 102
+    },
+    {
+      "category": "Covenant Not To Sue",
+      "recall@5": 0.417,
+      "n": 24
+    },
+    {
+      "category": "Exclusivity",
+      "recall@5": 0.515,
+      "n": 33
+    },
+    {
+      "category": "Ip Ownership Assignment",
+      "recall@5": 0.565,
+      "n": 23
+    },
+    {
+      "category": "Rofr/Rofo/Rofn",
+      "recall@5": 0.647,
+      "n": 17
+    },
+    {
+      "category": "Most Favored Nation",
+      "recall@5": 0.667,
+      "n": 3
+    },
+    {
+      "category": "Agreement Date",
+      "recall@5": 0.667,
+      "n": 93
+    },
+    {
+      "category": "No-Solicit Of Customers",
+      "recall@5": 0.714,
+      "n": 7
+    },
+    {
+      "category": "Non-Disparagement",
+      "recall@5": 0.714,
+      "n": 7
+    },
+    {
+      "category": "Liquidated Damages",
+      "recall@5": 0.714,
+      "n": 14
+    },
+    {
+      "category": "Minimum Commitment",
+      "recall@5": 0.719,
+      "n": 32
+    },
+    {
+      "category": "Post-Termination Services",
+      "recall@5": 0.724,
+      "n": 29
+    },
+    {
+      "category": "Non-Compete",
+      "recall@5": 0.739,
+      "n": 23
+    },
+    {
+      "category": "Competitive Restriction Exception",
+      "recall@5": 0.75,
+      "n": 16
+    },
+    {
+      "category": "Warranty Duration",
+      "recall@5": 0.8,
+      "n": 10
+    },
+    {
+      "category": "Non-Transferable License",
+      "recall@5": 0.818,
+      "n": 22
+    },
+    {
+      "category": "Affiliate License-Licensor",
+      "recall@5": 0.833,
+      "n": 6
+    },
+    {
+      "category": "Third Party Beneficiary",
+      "recall@5": 0.833,
+      "n": 6
+    },
+    {
+      "category": "Audit Rights",
+      "recall@5": 0.842,
+      "n": 38
+    },
+    {
+      "category": "Effective Date",
+      "recall@5": 0.843,
+      "n": 70
+    },
+    {
+      "category": "Irrevocable Or Perpetual License",
+      "recall@5": 0.846,
+      "n": 13
+    },
+    {
+      "category": "Change Of Control",
+      "recall@5": 0.846,
+      "n": 26
+    },
+    {
+      "category": "Joint Ip Ownership",
+      "recall@5": 0.857,
+      "n": 7
+    },
+    {
+      "category": "License Grant",
+      "recall@5": 0.86,
+      "n": 50
+    },
+    {
+      "category": "Cap On Liability",
+      "recall@5": 0.907,
+      "n": 43
+    },
+    {
+      "category": "Affiliate License-Licensee",
+      "recall@5": 0.917,
+      "n": 12
+    },
+    {
+      "category": "Termination For Convenience",
+      "recall@5": 0.931,
+      "n": 29
+    },
+    {
+      "category": "Anti-Assignment",
+      "recall@5": 0.931,
+      "n": 72
+    },
+    {
+      "category": "Insurance",
+      "recall@5": 0.938,
+      "n": 32
+    },
+    {
+      "category": "Expiration Date",
+      "recall@5": 0.949,
+      "n": 78
+    },
+    {
+      "category": "Governing Law",
+      "recall@5": 0.976,
+      "n": 83
+    },
+    {
+      "category": "Source Code Escrow",
+      "recall@5": 1.0,
+      "n": 1
+    },
+    {
+      "category": "No-Solicit Of Employees",
+      "recall@5": 1.0,
+      "n": 10
+    },
+    {
+      "category": "Uncapped Liability",
+      "recall@5": 1.0,
+      "n": 13
+    },
+    {
+      "category": "Notice Period To Terminate Renewal",
+      "recall@5": 1.0,
+      "n": 16
+    },
+    {
+      "category": "Renewal Term",
+      "recall@5": 1.0,
+      "n": 26
+    }
+  ]
+}
