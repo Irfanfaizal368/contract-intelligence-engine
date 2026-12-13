@@ -25,7 +25,7 @@ INJECTION_PATTERNS = re.compile(
 )
 
 
-def build_user_prompt(question: str, hits: list[Hit], filenames: dict[str, str]) -> str:
+def build_sources_block(hits: list[Hit], filenames: dict[str, str]) -> str:
     parts = []
     for i, h in enumerate(hits, 1):
         c = h.chunk
@@ -35,10 +35,14 @@ def build_user_prompt(question: str, hits: list[Hit], filenames: dict[str, str])
             f'<source id="S{i}" document="{filenames.get(c.document_id, c.document_id)}" '
             f'section="{c.section}" pages="{pages}">\n{body}\n</source>'
         )
-    return "\n\n".join(parts) + f"\n\nQuestion: {question}"
+    return "\n\n".join(parts)
 
 
-def parse_llm_json(text: str) -> dict:
+def build_user_prompt(question: str, hits: list[Hit], filenames: dict[str, str]) -> str:
+    return build_sources_block(hits, filenames) + f"\n\nQuestion: {question}"
+
+
+def parse_json_object(text: str) -> dict:
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
     try:
@@ -48,7 +52,14 @@ def parse_llm_json(text: str) -> dict:
         if not m:
             raise ValueError("LLM response is not JSON") from exc
         data = json.loads(m.group(0))
-    if not isinstance(data, dict) or "answer" not in data:
+    if not isinstance(data, dict):
+        raise ValueError("LLM JSON is not an object")
+    return data
+
+
+def parse_llm_json(text: str) -> dict:
+    data = parse_json_object(text)
+    if "answer" not in data:
         raise ValueError("LLM JSON is missing 'answer'")
     data.setdefault("citations", [])
     data.setdefault("found", bool(data["citations"]))
@@ -64,6 +75,8 @@ def _normalize_with_map(text: str) -> tuple[str, list[int]]:
             ch = '"'
         elif ch in "\u2018\u2019":
             ch = "'"
+        elif ch in "\u2010\u2011\u2012\u2013\u2014\u2212":
+            ch = "-"
         if ch.isspace():
             if prev_space:
                 continue
@@ -96,6 +109,33 @@ def locate_quote(quote: str, text: str, min_ratio: float = 0.85) -> tuple[int, i
     if matched / len(q) >= min_ratio and (span_end - span_start) <= len(q) * 1.3:
         return mapping[span_start], mapping[span_end - 1] + 1
     return None
+
+
+ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|\u2026)\s*")
+
+
+def locate_elided_quote(quote: str, text: str) -> tuple[int, int] | None:
+    """Locate a quote shortened with '...': every fragment must appear, in order and close together.
+
+    Returns the contiguous span from the first to the last fragment, so the displayed quote is verbatim text.
+    """
+    parts = [p for p in ELLIPSIS.split(quote.strip()) if len(p.strip(" .,;")) >= 3 or any(ch.isdigit() for ch in p)]
+    if len(parts) < 2:
+        return None
+    start = end = None
+    for part in parts:
+        frag = part.strip(" .,;")
+        if len(frag) < 3:  # short numbers such as "30" must match as a whole token
+            m = re.search(rf"(?<![\w.,]){re.escape(frag)}(?!\w|[.,]\d)", text[end or 0 :])
+            loc = (m.start(), m.end()) if m else None
+        else:
+            loc = locate_quote(part, text[end or 0 :])
+        if loc is None:
+            return None
+        a, b = loc[0] + (end or 0), loc[1] + (end or 0)
+        start, end = (a if start is None else start), b
+    quoted = sum(len(p) for p in parts)
+    return (start, end) if end - start <= 3 * quoted + 300 else None
 
 
 @dataclass
@@ -138,6 +178,8 @@ def verify_citations(raw: list, hits: list[Hit], filenames: dict[str, str]) -> t
         quote = str(item.get("quote", "")).strip()
         hit = by_id.get(sid)
         loc = locate_quote(quote, hit.chunk.text) if hit and quote else None
+        if loc is None and hit and ELLIPSIS.search(quote):
+            loc = locate_elided_quote(quote, hit.chunk.text)
         if hit is None or loc is None:
             rejected += 1
             continue
@@ -168,7 +210,7 @@ _SENT = re.compile(r"(?<=[.;!?])(?<!\b\d\.)(?<!\b\d\d\.)\s+(?=[A-Z(\"\u201c\d])|
 
 
 def extractive_answer(
-    question: str, hits: list[Hit], filenames: dict[str, str], scorer=None
+    question: str, hits: list[Hit], filenames: dict[str, str], scorer=None, require: re.Pattern | None = None
 ) -> tuple[str, list[Citation]]:
     """Pick the most relevant sentences from the top chunks and return them verbatim."""
     from .retrieval import tokenize
@@ -179,8 +221,12 @@ def extractive_answer(
         for sent in _SENT.split(h.chunk.text):
             start = h.chunk.text.find(sent, pos)
             pos = start + len(sent)
-            if len(sent.split()) >= 6 and not INJECTION_PATTERNS.search(sent):
-                candidates.append((sid, h, sent.strip(), start, rank))
+            if (
+                len(sent.split()) >= 6
+                and not INJECTION_PATTERNS.search(sent)
+                and (require is None or require.search(sent))
+            ):
+                candidates.append((sid, h, sent.strip(), start + len(sent) - len(sent.lstrip()), rank))
     if not candidates:
         return "", []
     if scorer is not None:

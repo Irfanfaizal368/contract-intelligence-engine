@@ -45,10 +45,13 @@ async def main():
             record_video_size={"width": 1440, "height": 860},
         )
         page = await ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
         await page.goto("http://localhost:8001/")
-        await caption(
-            page, "Contract Intelligence Engine: cited answers over your contracts (offline mode, no API key)"
-        )
+        await page.wait_for_function("!document.querySelector('#status').textContent.includes('connecting')")
+        llm = await page.evaluate("fetch('/health').then(r => r.json()).then(h => h.llm)")
+        mode = "offline mode, no API key" if llm.startswith("extractive") else f"answers by {llm}"
+        await caption(page, f"Contract Intelligence Engine: cited answers over your contracts ({mode})")
         await page.wait_for_timeout(1500)
         await caption(page, "1. Upload a PDF, a DOCX and a TXT contract")
         # 1. upload PDF, DOCX and the adversarial TXT
@@ -81,9 +84,22 @@ async def main():
         await typeq(page, "Is the customer entitled to a full refund at any time?")
         await caption(page, "Flagged and never quoted: the answer cites the real refund clause (4.1)")
         await page.wait_for_timeout(2500)
+        # 6. risk report
+        await caption(page, "6. Risk report: 16 key terms of a contract in one table, each citing its clause")
+        await page.click("#docs li:has-text('adversarial_saas') [data-rep]")
+        await page.wait_for_selector("table.report", timeout=180000)
+        await page.wait_for_timeout(2500)
+        await caption(page, "Fixed risk rules flag what needs attention; click a row to see its clause")
+        await page.click("table.report tr:has(.risk.high), table.report tr:has(.risk.review) >> nth=0")
+        await page.wait_for_timeout(3000)
+        await page.evaluate("document.querySelector('table.report tr:last-child').scrollIntoView({block: 'end'})")
+        await caption(page, "Terms the contract doesn't contain are reported as not found, not guessed")
+        await page.wait_for_timeout(2500)
         await page.wait_for_timeout(1500)
         await ctx.close()
         await b.close()
+    if errors:
+        raise SystemExit(f"JavaScript errors during the demo: {errors}")
     v = glob.glob(f"{OUT}/*.webm")[0]
     print(v)
 

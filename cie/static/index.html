@@ -24,6 +24,11 @@
   </aside>
 
   <section id="qa-panel">
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="ask-view" role="tab">Ask a question</button>
+      <button type="button" class="tab" data-tab="report-view" role="tab">Risk report</button>
+    </nav>
+    <div id="ask-view">
     <form id="ask-form">
       <input id="question" placeholder="e.g. Can either party terminate for convenience, and with how much notice?" autocomplete="off" maxlength="1000">
       <button id="ask-btn" type="submit">Ask</button>
@@ -39,6 +44,15 @@
         <summary>Retrieved clauses (<span id="source-count">0</span>)</summary>
         <ol id="sources"></ol>
       </details>
+    </div>
+    </div>
+    <div id="report-view" hidden>
+      <p class="hint">Pick a contract and get its key terms in one table. Every finding cites the clause it came from.</p>
+      <form id="report-form">
+        <select id="report-doc" aria-label="Contract"></select>
+        <button id="report-btn" type="submit">Generate report</button>
+      </form>
+      <div id="report-out"></div>
     </div>
   </section>
 

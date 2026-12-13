@@ -3,6 +3,7 @@
 import logging
 import time
 import uuid
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 from pathlib import Path
@@ -15,11 +16,12 @@ from pydantic import BaseModel, Field, field_validator
 
 from . import __version__
 from .config import get_settings
-from .errors import CIEError
+from .errors import CIEError, RateLimited
 from .service import Engine
 
 log = logging.getLogger("cie")
 STATIC = Path(__file__).parent / "static"
+SAMPLES = Path(__file__).parent.parent / "samples"
 
 
 class AskRequest(BaseModel):
@@ -52,6 +54,10 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         if app.state.engine is None:
             app.state.engine = Engine(get_settings())
+        if app.state.engine.settings.preload_samples:
+            for f in sorted(SAMPLES.glob("*")):
+                if f.suffix in (".pdf", ".docx", ".txt"):
+                    app.state.engine.ingest(f.name, f.read_bytes())
         yield
 
     app = FastAPI(title="Contract Intelligence Engine", version=__version__, lifespan=lifespan)
@@ -60,13 +66,36 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     def eng(request: Request) -> Engine:
         return request.app.state.engine
 
+    hits: dict[str, deque] = defaultdict(deque)
+    limited = {("POST", "/ask"), ("POST", "/documents"), ("GET", "report")}
+
+    def over_limit(request: Request) -> bool:
+        limit = eng(request).settings.rate_limit_per_min
+        key = (request.method, "report" if request.url.path.endswith("/report") else request.url.path)
+        if not limit or key not in limited:
+            return False
+        # Behind a trusted proxy, the last X-Forwarded-For entry is the one the proxy added.
+        fwd = request.headers.get("x-forwarded-for", "") if eng(request).settings.trust_proxy else ""
+        ip = fwd.split(",")[-1].strip() or (request.client.host if request.client else "?")
+        now, q = time.monotonic(), hits[ip]
+        while q and now - q[0] > 60:
+            q.popleft()
+        if len(q) >= limit:
+            return True
+        q.append(now)
+        return False
+
     @app.middleware("http")
     async def request_context(request: Request, call_next):
         rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:12]
         request.state.request_id = rid
         t = time.perf_counter()
         try:
-            response = await call_next(request)
+            if over_limit(request):
+                exc = RateLimited("Too many requests. Please wait a minute and try again.")
+                response = error(exc.status_code, exc.code, exc.message, rid)
+            else:
+                response = await call_next(request)
         except Exception:
             log.exception("unhandled error request_id=%s", rid)
             response = error(500, "internal_error", "Unexpected server error.", rid)
@@ -145,6 +174,10 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     @app.post("/ask")
     def ask(body: AskRequest, request: Request):
         return asdict(eng(request).ask(body.question, body.document_ids, body.top_k))
+
+    @app.get("/documents/{doc_id}/report")
+    def report(doc_id: str, request: Request):
+        return eng(request).report(doc_id)
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 

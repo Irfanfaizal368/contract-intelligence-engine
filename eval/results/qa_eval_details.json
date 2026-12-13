@@ -10,7 +10,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 653.4653650001019,
+    "latency_ms": 479.72218399991107,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"\"Control\" means, with respect to any material, Know-How, or intellectual property right, that a Party (a) owns or (b) has a license (other than a license granted to such Party under this Agreement) or other right to such material, Know-How, or intellectual property right, and in each case, has the "
@@ -24,7 +24,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 368.3403400000316,
+    "latency_ms": 387.9105689993594,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The parties have executed this Agreement on October 30, 2017.\" [S1] ... \"If either party at any time during the Contract Period shall:\" [S3]"
@@ -38,7 +38,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 297.44531400001506,
+    "latency_ms": 289.2556909991981,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement shall renew for successive 1-year periods, after the initial 1 Year Term, if agreed by both parties in writing within 30 days of license expiration.\" [S1] ... \"The parties are independent contractors with respect to each other.\" [S3]"
@@ -52,7 +52,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 297.04878199981977,
+    "latency_ms": 264.40991799972835,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"It shall not be modified or amended except in a writing signed by the parties hereto and specifically referring to this Agreement.\" [S1] ... \"Each party represents and warrants that it has the right, title, interest and authority to enter into this Agreement and to fully perform its obligations her"
@@ -66,7 +66,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 293.22247600021,
+    "latency_ms": 202.75385300010385,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -80,7 +80,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 86.59665799996219,
+    "latency_ms": 84.95111800039012,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -94,7 +94,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 83.10890400025528,
+    "latency_ms": 83.2220119991689,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -108,7 +108,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 259.35280500016233,
+    "latency_ms": 260.5622160008352,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(d) Any notice, direction or other instrument delivered under this Agreement will be signed by one or more duly authorized officers of the party delivering it.\" [S1]"
@@ -122,7 +122,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 275.72558699966976,
+    "latency_ms": 315.08232899977884,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -136,7 +136,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 311.0212970000248,
+    "latency_ms": 359.0965929997765,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Nothing herein shall grant a party any right, title or interest in the other party's Intellectual Property, except as explicitly set forth herein.\" [S1] ... \"At no time during or after the Term of this Agreement shall a party challenge or assist others to challenge the other party's Intellectual Pr"
@@ -150,7 +150,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 498.0693309998969,
+    "latency_ms": 585.0076630013064,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Seller shall not be obligated by this Agreement unless Buyer executes and returns this Agreement to Seller no later than thirty (30) days from the date Seller signs below.\" [S2]"
@@ -164,7 +164,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 474.5690889999423,
+    "latency_ms": 534.4947270004923,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement, including the Schedules and Exhibits hereto, together with the confidentiality agreements referenced in Section 10.5, and any other documents delivered pursuant hereto or thereto, sets forth the complete, final and exclusive agreement and all the covenants, promises, agreements, war"
@@ -178,7 +178,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 62.54406600010043,
+    "latency_ms": 60.88762100080203,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -192,7 +192,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 214.04822600015905,
+    "latency_ms": 253.19456000033824,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"8.2 The demand for liquidated damages and specific performance in respect of any breach during the Term of Cooperation are all remedies that the non-breaching Party shall have under this Agreement.\" [S1] ... \"4.3 Except as otherwise agreed hereunder, if Party A or its subsidiaries fail to pay the S"
@@ -206,7 +206,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 62.1689139998125,
+    "latency_ms": 71.95080999917991,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -220,7 +220,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 324.0497950000645,
+    "latency_ms": 355.523316999097,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Each party (the \"RECEIVING PARTY\") acknowledges that by reason of its relationship to the other party (the \"DISCLOSING PARTY\") hereunder, the Receiving Party will have access to certain information and materials, including the terms of this Agreement, concerning the Disclosing Party's business, pla"
@@ -234,7 +234,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 249.43312200002765,
+    "latency_ms": 272.97434200045245,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"3. TERM This Agreement shall commence on the Effective Date of this Agreement and shall remain in effect for a period of 5 years (\"Initial Term\").\" [S1] ... \"Thereafter, this Agreement shall be renewed automatically on a five (5) year basis, unless one party notifies the other of its desire to term"
@@ -248,7 +248,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 236.57340699992346,
+    "latency_ms": 251.94195299991407,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -262,7 +262,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 290.3293270001086,
+    "latency_ms": 323.88518299922,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The execution and delivery of this Agreement, the performance of such Party's obligations hereunder and the licenses and sublicenses to be granted pursuant to this Agreement (i) do not and will not conflict with or violate any requirement of Laws existing as of the Effective Date;\" [S1] ... \"Except"
@@ -276,7 +276,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 245.85825700023634,
+    "latency_ms": 274.8386279999977,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Thereafter, this Agreement shall be renewed automatically on a five (5) year basis, unless one party notifies the other of its desire to terminate this Agreement at least sixty 90 days prior to the expiration of the Initial Term or then current renewal term, as applicable, or unless a new Agreement"
@@ -290,7 +290,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 327.14166699997804,
+    "latency_ms": 369.56651600121404,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement shall renew for successive 1-year periods, after the initial 1 Year Term, if agreed by both parties in writing within 30 days of license expiration.\" [S1]"
@@ -304,7 +304,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 252.53099800011114,
+    "latency_ms": 263.63764199959405,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"8. NO JOINT VENTURE Nothing in the Agreement shall be deemed to constitute, create, give effect to or otherwise recognize a partnership, joint venture or formal business entity of any kind; and the rights and obligations of the Parties shall be limited to those expressly set forth herein.\" [S1] ..."
@@ -318,7 +318,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 334.4192389999989,
+    "latency_ms": 351.1049520002416,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"A party shall have the right to terminate this Agreement on written notice if (a) the other party ceases to do business in the ordinary course or is insolvent (i.e., unable to pay its debts in the ordinary course as they come due), or is declared bankrupt, or is the subject of any liquidation or in"
@@ -332,7 +332,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 267.2331169997051,
+    "latency_ms": 274.4726360015193,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"IN NO EVENT SHALL COMPANY'S AGGREGATE LIABILITY ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT EXCEED THE AMOUNTS PAID BY COMPANY TO CONSULTANT UNDER THIS AGREEMENT FOR THE SERVICES, DELIVERABLES OR INVENTION GIVING RISE TO SUCH LIABILITY.\" [S1] ... \"Nothing in this Agreement shall be interpre"
@@ -346,7 +346,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 257.1550400002707,
+    "latency_ms": 263.0300000000716,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -360,7 +360,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 256.6130299996985,
+    "latency_ms": 265.22434999969846,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Intellectual Property Agreement (the \"Agreement\"), is entered into as of November 20, 2007 (the \"Effective Date\"), by and between Morgan Stanley & Co.\" [S1]"
@@ -374,7 +374,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 244.40714299998945,
+    "latency_ms": 251.02003399842943,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"5. The Parties have entered into the Cooperation Agreement on September 17, 2008 in respect of the aforementioned cooperative matters (the \"Original Cooperation Agreement\").\" [S1] ... \"12.1 This Agreement shall take effect as of the date when the authorized representatives of the Parties sign hereo"
@@ -388,7 +388,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 293.5266969998338,
+    "latency_ms": 318.07800400019914,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"If either party at any time during the Contract Period shall: (i) fail to make any payment of any sum of money specified in this Agreement to be made; or (ii) fail to observe or perform any of the covenants, agreements or obligations under this Agreement (other than the payment of money), the non-d"
@@ -402,7 +402,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 217.0419569997648,
+    "latency_ms": 253.5926919990743,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -416,7 +416,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 310.18498999992516,
+    "latency_ms": 319.9536899992381,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The foregoing right of first refusal shall cease in the event of a Change of Control of either RemainCo or SpinCo, provided, however, that the Parties will discuss the feasibility of future collaboration, specifically related to the contribution of nuclear related subject matter by RemainCo, in goo"
@@ -430,7 +430,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 163.80330200036042,
+    "latency_ms": 155.79865099971357,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"EXHIBIT 10.2 ENDORSEMENT AGREEMENT ADDENDUM I This Endorsement Agreement Addendum I (the \"Addendum\") is made and effective November 7, 2017, BETWEEN:\" [S1] ... \"The parties have executed this Agreement on November 22nd, 2017.\" [S3]"
@@ -444,7 +444,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 247.52091500022289,
+    "latency_ms": 267.85769400157733,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Party A and Party B agree and confirm that the term of cooperation under this Agreement shall commence from the execution date hereof and end on the expiration date of the operation term of Party B (\"Term of Cooperation\").\" [S1]"
@@ -458,7 +458,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 302.62872499997684,
+    "latency_ms": 328.9207500001794,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement becomes effective on the Effective Date and, unless earlier terminated as provided in this ARTICLE 11, shall continue until the five (5) year anniversary of the Effective Date (the \"Initial Term\").\" [S1] ... \"As of the Effective Date, (i) it has the power and authority and the legal "
@@ -472,7 +472,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 295.2721299998302,
+    "latency_ms": 378.4812490011973,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"GRANT OF RIGHTS In consideration of the remuneration to be paid to the NFLA-NC pursuant to this Agreement, the NFLA grants to Company and to its authorized distributors and sublicenses the right and license during the Contract Period to use the NFLA Identification solely in connection with the adve"
@@ -486,7 +486,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 297.69055899987507,
+    "latency_ms": 311.8719849990157,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Each party agrees that, during the Term of this Agreement and for a period of five (5) years thereafter, neither will make written or oral comments regarding the other that are negative, disparaging, tend to bring the other into disrepute or call into question the business acumen, character, honest"
@@ -500,7 +500,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 284.631508000075,
+    "latency_ms": 285.9856100003526,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"1. Company may liquidate and sell its inventory of Licensed Products (including any inventory then in production) for a period of ninety (90) days after the termination date of the Contract Period, subject to the Company's continued obligation to pay the Fee as provided above, and will deliver the "
@@ -514,7 +514,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 348.4166150001329,
+    "latency_ms": 367.19717899904936,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -528,7 +528,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 483.2792189999964,
+    "latency_ms": 483.96171600143134,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"PRICE ADJUSTMENT [*****] Buyer's failure to deliver to Seller written objection to any such change at least ten (10) days before its effective date shall constitute acceptance.\" [S2]"
@@ -542,7 +542,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 155.1910329999373,
+    "latency_ms": 163.73672900044767,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"If you do not make the extra payment within 60 days from the date we notify you of your share of the deficiency, the amount will be charged as an indebtedness against the contract with interest compounded at the rate of 5% per year.\" [S2]"
@@ -556,7 +556,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 289.02395599970987,
+    "latency_ms": 320.26877399948717,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"6.1.1 Party B shall have the right to terminate this Agreement in advance without the prior written consent from Party A, bysending a written notice to Party A but Party A may not terminate or rescind this Agreement;\" [S1]"
@@ -570,7 +570,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 267.4617629995737,
+    "latency_ms": 290.0922000007995,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"months of the Term, by giving 30 days' written notice of termination to the other party, and (b) either party may terminate this Agreement at any time by giving written notice of termination to the other party, if the other party commits a material breach of its obligations hereunder that is not cu"
@@ -584,7 +584,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 308.52660900018236,
+    "latency_ms": 326.70465699993656,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The term of this Agreement shall commence on the Effective Date and continue for a period of 1 year after the Effective Date, unless earlier terminated as set forth herein (the \"TERM\").\" [S1] ... \"THIS AGREEMENT (the \"AGREEMENT\") entered into as of the 19 day of March, 2004 (the \"EFFECTIVE DATE\") p"
@@ -598,7 +598,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 310.4828069999712,
+    "latency_ms": 332.2087639990059,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The execution and delivery of this Agreement, the performance of such Party's obligations hereunder and the licenses and sublicenses to be granted pursuant to this Agreement (i) do not and will not conflict with or violate any requirement of Laws existing as of the Effective Date;\" [S1] ... \"(a) MM"
@@ -612,7 +612,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 228.37761600021622,
+    "latency_ms": 244.11524000061036,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Any amendment of this Agreement must be in writing signed by authorized representatives of each of the Parties.\" [S1] ... \"The Parties to this Agreement shall be considered independent contractors and neither Party is granted the right or authority to assume or create any obligation on behalf of or"
@@ -626,7 +626,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 244.8051219998888,
+    "latency_ms": 266.1987979990954,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement may not be amended except in writing signed by both parties.\" [S1] ... \"Each party acknowledges and agrees that the other has not made any representations, warranties or agreements of any kind, except as expressly set forth herein.\" [S1]"
@@ -640,7 +640,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 263.2282489998943,
+    "latency_ms": 299.63129200041294,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"None of the parties shall be legally bound by anything contained in this instrument, or any negotiations pursuant thereto, unless and until the companies have agreed to all terms and this instrument has been signed by authorized representatives of each company.\" [S1] ... \"A party that is not a part"
@@ -654,7 +654,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 78.75355799978934,
+    "latency_ms": 117.85233000045992,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -668,7 +668,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 270.76709999982995,
+    "latency_ms": 488.6936570001126,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"\"Customer Contract\" has the meaning set forth in Section 4.3(a).\" [S2]"
@@ -682,7 +682,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 262.91867800000546,
+    "latency_ms": 585.1468700002442,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Subject to Section 3.1, Consultant agrees that if, in the course of performing the Services, Consultant incorporates into any Invention or utilizes in the performance of the Services any pre-existing invention, discovery, original works of authorship, development, improvements, trade secret, concep"
@@ -696,7 +696,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 239.32675399964864,
+    "latency_ms": 265.04890300020634,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Exhibit 10.4 CONSULTING AGREEMENT This Consulting Agreement (\"Agreement\") is made and entered into as of May 1, 2019 (\"Effective Date\") by and between Driven Deliveries, Inc.\" [S1] ... \"Company and Consultant shall sometimes be referred to herein singularly as a \"Party\" or collectively as the \"Part"
@@ -710,7 +710,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 244.65603500038924,
+    "latency_ms": 252.7631709999696,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This INTELLECTUAL PROPERTY AGREEMENT (this \"Agreement\") is entered into as of June 26, 2015 (the \"Effective Date\"), between The Babcock & Wilcox Company, a Delaware corporation, (\"RemainCo\") and Babcock & Wilcox Enterprises, Inc., a Delaware corporation (\"SpinCo\").\" [S1]"
@@ -724,7 +724,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 261.6524949999075,
+    "latency_ms": 276.4963589997933,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(iv) No consents, waivers or approvals of, or filings or registrations with, any Governmental Entity are necessary, and no consents, waivers or approvals of, or filings or registrations by Freedom Mortgage with, any other third parties are necessary, in connection with the execution and delivery of"
@@ -738,7 +738,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 478.7438049997945,
+    "latency_ms": 298.61866099963663,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -752,7 +752,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 456.34494799969616,
+    "latency_ms": 462.9407310003444,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"BUYER SELLER ACCEPTED AND AGREED TO BY BUYER ExxonMobil Chemical Company, a division of DATE OF: Exxon Mobil Corporation January 10, 2020 Date: December 11, 2018\" [S3]"
@@ -766,7 +766,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 99.40392800035625,
+    "latency_ms": 94.16838300057861,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -780,7 +780,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 245.14467400013018,
+    "latency_ms": 250.4361240007711,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -794,7 +794,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 268.6477739998736,
+    "latency_ms": 287.1710389990767,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"months of the Term, by giving 30 days' written notice of termination to the other party, and (b) either party may terminate this Agreement at any time by giving written notice of termination to the other party, if the other party commits a material breach of its obligations hereunder that is not cu"
@@ -808,7 +808,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 236.87062499993772,
+    "latency_ms": 246.5511360005621,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -822,7 +822,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 256.3189739998961,
+    "latency_ms": 270.79228199909267,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"MMT and SIGA shall maintain such insurance throughout the Term, and shall from time to time provide copies of certificates of such insurance the other Party upon request.\" [S1] ... \"Any term or condition of this Agreement may be waived at any time by the Party that is entitled to the benefit thereo"
@@ -836,7 +836,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 254.08966999975746,
+    "latency_ms": 273.6836920012138,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Any notice or other communication required or permitted by this Agreement to be given to a Party shall be in writing and shall be deemed given (i) if delivered personally or by commercial messenger or courier service, (ii) when sent by confirmed facsimile, or (iii) if mailed by U.S. registered or c"
@@ -850,7 +850,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 281.8657150000945,
+    "latency_ms": 303.16909499924805,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"All terms of this Agreement will automatically commence on November 1st, 2017, and expire on November 2nd, 2020.\" [S1]"
@@ -864,7 +864,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 310.316972000237,
+    "latency_ms": 335.466449998421,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The foregoing right of first refusal shall cease in the event of a Change of Control of either RemainCo or SpinCo, provided, however, that the Parties will discuss the feasibility of future collaboration, specifically related to the contribution of nuclear related subject matter by RemainCo, in goo"
@@ -878,7 +878,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 273.236234000251,
+    "latency_ms": 294.2051780009933,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Each party will have the right to engage an independent third party to audit the books and records of the other party relevant to the calculation of Retail Impressions or CNET Sales, upon reasonable notice and during normal business hours, and the other party will provide reasonable cooperation in "
@@ -892,7 +892,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 274.99543900012213,
+    "latency_ms": 299.9355289994128,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(a) All licenses granted herein are expressly made only subject to, and only to the extent permissible under, all pre-existing rights, obligations and restrictions contained in any existing agreements related to the applicable Intellectual Property licensed herein, including, without limitation, li"
@@ -906,7 +906,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 241.07279600002585,
+    "latency_ms": 289.85591899981955,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -920,7 +920,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 437.71254600005705,
+    "latency_ms": 286.5499540002929,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"THIS AGREEMENT is dated May 3,2006.\" [S1]"
@@ -934,7 +934,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 293.30611400018824,
+    "latency_ms": 267.8553049991024,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Both parties may terminate this Agreement upon ninety (\"90\") days written notice to the other party at the address stated in this Agreement as per section 3 above.\" [S1] ... \"Upon termination of this Agreement for any reason whatsoever, both parties shall have the right to remove any references to "
@@ -948,7 +948,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 287.85364900022614,
+    "latency_ms": 276.5586549994623,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"For purposes of this agreement \"Competing Computer Products Retailer\" means any company other than the Company that is engaged in the retail sale of computer products, with the exception of CNET Direct, which operates BuyDirect.com.\" [S1] ... \"Online service (which are expressly excluded from this "
@@ -962,7 +962,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 233.5941820001608,
+    "latency_ms": 240.8435230008763,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -976,7 +976,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 60.613959999955114,
+    "latency_ms": 72.52727199920628,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -990,7 +990,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 236.3482999999178,
+    "latency_ms": 277.2636939989752,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1004,7 +1004,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 95.70465399974637,
+    "latency_ms": 94.12151700053073,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1018,7 +1018,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 283.2308059996649,
+    "latency_ms": 266.51164000031713,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1032,7 +1032,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 289.60518099984256,
+    "latency_ms": 254.76844000149867,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Company may not permit any third party to use the Association Marks without the express prior written approval of the Association, which may be withheld for any reason.\" [S1] ... \"The Parties to this Agreement shall be considered independent contractors and neither Party is granted the right or aut"
@@ -1046,7 +1046,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 131.0926500000278,
+    "latency_ms": 121.53136899905803,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1060,7 +1060,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 289.8800590000974,
+    "latency_ms": 303.68975099918316,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"21. To the extent permitted by law, in the event that a party becomes aware that it will or may undergo a Change of Control (\"Affected Party\") within the following three (3) Months, the Affected Party will notify the other party without delay after it becomes so aware.\" [S1] ... \"Together with such"
@@ -1074,7 +1074,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 274.10257300016383,
+    "latency_ms": 288.61147700081347,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"CONTRACT EXTENSION Due to long product development lead times, Company and NFLA-NC agree to begin discussions for the renewal of this Agreement by no later than June 1st, 2020.\" [S1] ... \"All terms of this Agreement will automatically commence on November 1st, 2017, and expire on November 2nd, 2020"
@@ -1088,7 +1088,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 276.46314699995855,
+    "latency_ms": 282.3177160007617,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1102,7 +1102,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 307.5971309999659,
+    "latency_ms": 232.3562879992096,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1116,7 +1116,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 321.01383400004124,
+    "latency_ms": 257.8372940006375,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The term of this Agreement (the \"Term\") will begin on February 1, 1998 and end on the first anniversary of the date of this Agreement; provided that (a) either party may terminate this Agreement, effective at any time after the first three\" [S1]"
@@ -1130,7 +1130,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 271.2756700002501,
+    "latency_ms": 278.0552250005712,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(a) Any provision of this Agreement may be amended or waived if, but only if, such amendment or waiver is in writing and is signed, in the case of an amendment, by each party to this Agreement, or in the case of a waiver, by the party against whom the waiver is to be effective.\" [S1] ... \"This Agre"
@@ -1144,7 +1144,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 323.0203090001851,
+    "latency_ms": 359.1924680004013,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Notwithstanding the above, Sellers shall not be restricted from (1) soliciting for employment or hiring former employees of Buyer or the Company (including their respective subsidiaries) whose employment was terminated by Buyer or the Company (including their respective subsidiaries) at least six m"
@@ -1158,7 +1158,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 285.8471329996064,
+    "latency_ms": 300.68653099988296,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Each Party may execute this Agreement by facsimile transmission or by PDF.\" [S1] ... \"To the maximum extent permitted by Law, (a) no claim or right arising out of this Agreement or any of the documents referred to in this Agreement can be discharged by one Party, in whole or in part, by a waiver or"
@@ -1172,7 +1172,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 241.8780909997622,
+    "latency_ms": 257.5649580012396,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1186,7 +1186,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 292.60347499985073,
+    "latency_ms": 309.87083299987717,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Neither party shall disclose any of the specific terms of this Agreement to any third party without the prior written consent of the other party, which consent shall not be withheld unreasonably.\" [S1]"
@@ -1200,7 +1200,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 258.3344749996286,
+    "latency_ms": 275.4834440002014,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"3. Term: This Agreement shall commence on March 15, 2018 and will expire on March 14, 2020 unless terminated earlier pursuant to Section 13 of the Agreement (the \"Term\").\" [S1] ... \"This Agreement (\"Agreement\") is made effective March 22, 2018, by and between Freeze Tag Inc., a Delaware Corporation"
@@ -1214,7 +1214,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 235.31491600033405,
+    "latency_ms": 240.7463640010974,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1228,7 +1228,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 293.426336000266,
+    "latency_ms": 292.9130009997607,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The term of this Agreement shall commence on the Effective Date and continue for a period of 1 year after the Effective Date, unless earlier terminated as set forth herein (the \"TERM\").\" [S1] ... \"THIS AGREEMENT (the \"AGREEMENT\") entered into as of the 19 day of March, 2004 (the \"EFFECTIVE DATE\") p"
@@ -1242,7 +1242,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 289.59698900007425,
+    "latency_ms": 329.58076800059644,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Neither Party may assign or transfer this Agreement or any rights or obligations hereunder without the prior written consent of the other Party, except that a Party may make such an assignment without the other Party's consent to its Affiliates or to a Third Party successor of, or transferee to, as"
@@ -1256,7 +1256,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 278.0559309999262,
+    "latency_ms": 313.6713889998646,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"A party that is not a party to this Agreement shall have no rights under the Contracts (Rights of Third Parties) Act (Cap 53B) to enforce any of the terms in this Agreement.\" [S1] ... \"18. Neither party may assign this Agreement without the written consent of the other party save in the case where "
@@ -1270,7 +1270,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 271.75604500007466,
+    "latency_ms": 274.02340499975253,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"No Party shall have any obligation to institute or maintain any action or suit against any Third Party for infringement or misappropriation of any Intellectual Property licensed hereunder, or to defend any action or suit brought by a Third Party which challenges or concerns the validity of any such"
@@ -1284,7 +1284,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 448.21360800006005,
+    "latency_ms": 239.8708339987934,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1298,7 +1298,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 384.34776799977044,
+    "latency_ms": 215.5313000002934,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement shall be governed by and interpreted pursuant to the laws of the People's Republic of China that are promulgated and are publicly available, provided that the general international business practices shall apply if the laws of the People's Republic of China that are promulgated and a"
@@ -1312,7 +1312,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 335.7545310000205,
+    "latency_ms": 309.84156699923915,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"EXCEPT (I) IN THE EVENT OF THE FRAUD OF A PARTY OR OF A PARTY'S BREACH OF ITS OBLIGATIONS UNDER ARTICLE 7 (INTELLECTUAL PROPERTY) OR ARTICLE 10 (CONFIDENTIALITY), OR (II) TO THE EXTENT ANY SUCH DAMAGES ARE REQUIRED TO BE PAID TO A THIRD PARTY AS PART OF A CLAIM FOR WHICH A PARTY PROVIDES INDEMNIFIC"
@@ -1326,7 +1326,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 356.70721799988314,
+    "latency_ms": 331.8317359990033,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"14. Termination: Before expiration of the Term, either Party may terminate this Agreement upon: (i) any material breach of the Agreement by the other Party, if such breach is not remedied to the reasonable satisfaction of the non-breaching Party within ten (10) business days after written notice;\" "
@@ -1340,7 +1340,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 250.53714500018032,
+    "latency_ms": 234.53468800107657,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1354,7 +1354,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 463.3332009998412,
+    "latency_ms": 281.0067039990827,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"WHEREAS, Buyer, Gulf Houghton and other shareholders of the Company are parties to a Share Purchase Agreement dated as of April 4, 2017, under which Buyer is acquiring the Shares (the \"Purchase Agreement\").\" [S1] ... \"EXHIBIT 10.2 EXECUTION VERSION NON-COMPETITION AND NON-SOLICITATION AGREEMENT THI"
@@ -1368,7 +1368,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 296.6587010000694,
+    "latency_ms": 314.5900140007143,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The phrases \"the date of this Agreement\", \"the date hereof' and terms of similar import, unless the context otherwise requires, shall be deemed to refer to the date set forth in the preamble to this Agreement.\" [S1] ... \"(a) Unless earlier terminated as provided below, this Agreement shall remain i"
@@ -1382,7 +1382,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 345.20808699971894,
+    "latency_ms": 276.6842969995196,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"12.1 This Agreement shall take effect as of the date when the authorized representatives of the Parties sign hereon.\" [S1] ... \"This Agreement shall not be amended or modified unless the authorized representatives of the Parties sign a written agreement thereof.\" [S3]"
@@ -1396,7 +1396,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 357.5044060003165,
+    "latency_ms": 353.4971240005689,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"If either party at any time during the Contract Period shall: (i) fail to make any payment of any sum of money specified in this Agreement to be made; or (ii) fail to observe or perform any of the covenants, agreements or obligations under this Agreement (other than the payment of money), the non-d"
@@ -1410,7 +1410,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 392.60796999997183,
+    "latency_ms": 306.0972130006121,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1424,7 +1424,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 383.59495399981824,
+    "latency_ms": 311.65869500000554,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Except as provided in paragraph B of this SECTION TEN, from and after the termination of the Contract Period, all of the rights of Company to the use of the name of the NFLA shall cease absolutely and Company subsequently shall not use or refer to the NFLA in advertising or promotion in any manner "
@@ -1438,7 +1438,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 126.51392199995826,
+    "latency_ms": 106.288566999865,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1452,7 +1452,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 322.52297900004123,
+    "latency_ms": 307.8943040000013,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(f) Effective Date means May 3, 200ri or such later date as determined under the\" [S2]"
@@ -1466,7 +1466,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 296.5454430000136,
+    "latency_ms": 314.7985340001469,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1480,7 +1480,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 282.69311399981234,
+    "latency_ms": 287.02701200018055,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement shall be automatically renewed for successive three (3) year terms thereafter (each a \"Renewal Term\" and together with the Initial Term, the \"Term\") until and unless (i) either Party provides the other Party written notice of non-renewal no later than ninety (90) days prior the end o"
@@ -1494,7 +1494,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 89.15764800030956,
+    "latency_ms": 92.69698200114362,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1508,7 +1508,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 272.42384500004846,
+    "latency_ms": 235.69666699950176,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1522,7 +1522,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 582.4981179998758,
+    "latency_ms": 284.388187001241,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"\"Delivery Date\" shall mean the date set forth in each Purchase Order by which SIGA is to deliver the Product ordered thereunder, which date shall not be any earlier than the corresponding lead time set forth in the applicable Purchase Order.\" [S1] ... \"This Agreement becomes effective on the Effect"
@@ -1536,7 +1536,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 463.49962600015715,
+    "latency_ms": 401.22839600007865,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(3) Seller reserves the right to set minimums and/or premiums or to reject orders for unusual configurations, sizes and folds;\" [S2] ... \"Subject to this Agreement's terms and conditions, Buyer Affiliates shall purchase and ExxonMobil Selling Affiliates shall sell the yearly minimum amount of Produ"
@@ -1550,7 +1550,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 198.63520499984588,
+    "latency_ms": 195.95235799897637,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1564,7 +1564,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 319.59791099961876,
+    "latency_ms": 440.3723670002364,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement shall be automatically renewed for successive three (3) year terms thereafter (each a \"Renewal Term\" and together with the Initial Term, the \"Term\") until and unless (i) either Party provides the other Party written notice of non-renewal no later than ninety (90) days prior the end o"
@@ -1578,7 +1578,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 254.51156200006153,
+    "latency_ms": 252.3583919992234,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"MS hereby grants (subject to any existing third party contractual obligations) to MSCI a non-exclusive, perpetual, irrevocable, world- wide, royalty-free license for MSCI to use, modify, copy, create derivative works of and sublicense, for any business purpose, the MS Licensed Materials.\" [S1] ... "
@@ -1592,7 +1592,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 246.99662200009698,
+    "latency_ms": 245.52160700113745,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement may not be assigned by either Party, except with the prior written consent of the other Party.\" [S1] ... \"Each Party shall promptly notify the other Party in writing upon learning that a Third Party may potentially be infringing, misappropriating or otherwise violating any Intellectu"
@@ -1606,7 +1606,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 313.72698599989235,
+    "latency_ms": 335.0359500000195,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Notwithstanding anything to the contrary in Attachments A, G or H, no liability shall result to either party from delay in performance or non- performance of an obligation hereunder (including an obligation to make payment) in whole or in part caused by circumstances reasonably beyond the control o"
@@ -1620,7 +1620,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 244.3731039998056,
+    "latency_ms": 277.36117400127114,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Promotion Agreement (the \"Agreement\") is dated as of January 26, 1998 between CNET, Inc.\" [S1] ... \"The term of this Agreement (the \"Term\") will begin on February 1, 1998 and end on the first anniversary of the date of this Agreement; provided that (a) either party may terminate this Agreement"
@@ -1634,7 +1634,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 300.3880159999426,
+    "latency_ms": 338.81204500175954,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"2.1 Party A irrevocably undertakes that Party A will take Party B as its exclusive and sole partner to provide the business consultancy and technical services as well as technical consultancy to Party A and its subsidiaries.\" [S1] ... \"2.2 Party A irrevocably undertakes that it will make best effor"
@@ -1648,7 +1648,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 268.8526920001095,
+    "latency_ms": 322.200172000521,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Consultant also expressly agrees that he will not, without the prior written consent of the Company, either directly or indirectly on his own behalf, or in the service or on behalf of others, solicit, divert, or attempt to solicit or divert any customer, client, supplier or vendor of the Company fo"
@@ -1662,7 +1662,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 275.1420260001396,
+    "latency_ms": 327.9303279996384,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Thereafter, this Agreement shall be renewed automatically on a five (5) year basis, unless one party notifies the other of its desire to terminate this Agreement at least sixty 90 days prior to the expiration of the Initial Term or then current renewal term, as applicable, or unless a new Agreement"
@@ -1676,7 +1676,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 335.00986799981547,
+    "latency_ms": 364.29201799910516,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"MediaNet shall maintain books and records and shall provide for online confirmation of sales and payments.\" [S1] ... \"Each party is not and shall not be deemed to be an employees, agent, joint venture Reseller or legal representative of the other for any purpose and shall not have any right, power,"
@@ -1690,7 +1690,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 238.60662700008106,
+    "latency_ms": 237.14102400117554,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"8.1 If any Party commits any act in violation of this Agreement, such Party shall assume the liabilities for breach according to this Agreement and applicable laws.\" [S1] ... \"If both Parties breach this Agreement, they shall each assume their own liabilities for breach respectively.\" [S1]"
@@ -1704,7 +1704,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 307.6866520000294,
+    "latency_ms": 268.49811600004614,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"13. Insurance: During the term of this Agreement, and before any sponsorship or promotional activities are conducted under this Agreement, Company shall obtain and maintain at its expense, Commercial General Liability Insurance coverage with an insurance carrier with a Best's rating of A+.\" [S1] .."
@@ -1718,7 +1718,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 352.66326999999364,
+    "latency_ms": 258.6917920016276,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1732,7 +1732,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 276.65816699982315,
+    "latency_ms": 298.4943809988181,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"12.8.1 Neither Party shall disclose the financial and technical information obtained in the course of conclusion of this Agreement to any third party nor use such information for matters irrelevant to this Agreement, regardless of written or oral information, unless the other Party gives a prior wr"
@@ -1746,7 +1746,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 117.15259599986894,
+    "latency_ms": 123.95535300129268,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1760,7 +1760,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 259.51142299982166,
+    "latency_ms": 263.8150239999959,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"THE LICENSE GRANTS HEREUNDER ARE PROVIDED \"AS-IS\" WITH NO WARRANTIES, AND THE PARTIES EXPRESSLY EXCLUDE AND DISCLAIM ANY WARRANTIES UNDER OR ARISING AS A RESULT OF THIS AGREEMENT, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNES"
@@ -1774,7 +1774,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 335.6536460000825,
+    "latency_ms": 274.08895200096595,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1788,7 +1788,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 389.61938400007057,
+    "latency_ms": 371.36113500127976,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The term of this Agreement shall commence on the Effective Date and continue for a period of 1 year after the Effective Date, unless earlier terminated as set forth herein (the \"TERM\").\" [S1] ... \"This Agreement shall renew for successive 1-year periods, after the initial 1 Year Term, if agreed by "
@@ -1802,7 +1802,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 397.1296820000134,
+    "latency_ms": 328.7037890004285,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement and all disputes arising out of or related to this Agreement or any breach hereof are governed by and construed under the Laws of the State of New York, without giving effect to any choice of law principles that would require the application of the Laws of a different state.\" [S1] .."
@@ -1816,7 +1816,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 249.56936600028712,
+    "latency_ms": 260.2808579995326,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1830,7 +1830,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 120.50752599998305,
+    "latency_ms": 140.59435199851578,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1844,7 +1844,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 245.27656899999783,
+    "latency_ms": 263.8648890006152,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"3. Term: This Agreement shall commence on March 15, 2018 and will expire on March 14, 2020 unless terminated earlier pursuant to Section 13 of the Agreement (the \"Term\").\" [S1] ... \"This Agreement (\"Agreement\") is made effective March 22, 2018, by and between Freeze Tag Inc., a Delaware Corporation"
@@ -1858,7 +1858,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 252.9017329998169,
+    "latency_ms": 263.5255839995807,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1872,7 +1872,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 270.9392990000197,
+    "latency_ms": 275.3942939998524,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement shall become effective when each party shall have received a counterpart hereof signed by the other party.\" [S1] ... \"Until and unless each party has received a counterpart hereof signed by the other party, this Agreement shall have no effect and none of the parties shall have any ri"
@@ -1886,7 +1886,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 89.62796900004832,
+    "latency_ms": 96.85922100106836,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1900,7 +1900,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 255.67652500012628,
+    "latency_ms": 287.19835500123736,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"6.2 The Company hereby represents and warrants to CNET that the Company has, and will have throughout the Term, all necessary rights in and to the Company Marks to grant CNET the licenses and usage rights contemplated by this Agreement without violating the rights of any third party.\" [S1] ... \"Thi"
@@ -1914,7 +1914,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 255.09643199984566,
+    "latency_ms": 263.43632799944317,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"3. TERM This Agreement shall commence on the Effective Date of this Agreement and shall remain in effect for a period of 5 years (\"Initial Term\").\" [S1] ... \"THIS AGREEMENT is made this 15 th day of July, 2010 (\"Effective Date\") by and between IMedicor, Inc, a Nevada Corporation whose address is 52"
@@ -1928,7 +1928,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 465.56792399996993,
+    "latency_ms": 653.2181439997657,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Global Master Supply Agreement (\"Agreement\" or \"Contract\") is between ExxonMobil Chemical Company, a division of Exxon Mobil Corporation (\"Seller\"),on behalf of itself and in the interest of the ExxonMobil affiliates listed on Attachment B (each an \"ExxonMobil Selling Affiliate\" or \"EMCC/A\" or"
@@ -1942,7 +1942,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 216.67364199993244,
+    "latency_ms": 262.30790900081047,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1956,7 +1956,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 302.76637299994036,
+    "latency_ms": 337.67604300010134,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"NON COMPETITION AGREEMENT AND RIGHT OF FIRST OFFER\" [S1] ... \"NON COMPETITION AND RIGHT OF FIRST REFUSAL\" [S2]"
@@ -1970,7 +1970,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 216.33380499997656,
+    "latency_ms": 234.23395700046967,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1984,7 +1984,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 228.43563500009623,
+    "latency_ms": 249.81427300008363,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -1998,7 +1998,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 268.09994099994583,
+    "latency_ms": 296.4277939991007,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"All revenue sharing opportunities will be calculated for all parties after any credit card or other third party processing fees are deducted from the gross sale. \u25cfUSA MCO will be responsible for the marketing and initial / ongoing communication to their network highlighting the features of iMedicor"
@@ -2012,7 +2012,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 280.53445299974555,
+    "latency_ms": 372.50582900014706,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2026,7 +2026,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 305.39721299965095,
+    "latency_ms": 351.7859610001324,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(i) is generally available to and known by the public through no fault of any Seller or any of their respective Affiliates or Representatives or (ii) is lawfully acquired by such Seller, any of its Affiliates or their respective Representatives from and after the date hereof from sources that are n"
@@ -2040,7 +2040,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 218.07439200028966,
+    "latency_ms": 239.4761200011999,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2054,7 +2054,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 375.0280419999399,
+    "latency_ms": 408.0767659997946,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"18. GOVERNING LAW AND DISPUTE RESOLUTION The parties' rights and obligations hereunder shall be construed and enforced under the laws of the State of Texas, U.S.A., without regard to conflict of laws principles.\" [S1] ... \"Incoterms 2010 (or any subsequent revision thereof) (\"Incoterms\") shall also"
@@ -2068,7 +2068,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 246.53192899995702,
+    "latency_ms": 258.9797400014504,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The term of this Agreement (the \"Term\") will begin on February 1, 1998 and end on the first anniversary of the date of this Agreement; provided that (a) either party may terminate this Agreement, effective at any time after the first three\" [S1] ... \"This Promotion Agreement (the \"Agreement\") is da"
@@ -2082,7 +2082,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 85.91789100000824,
+    "latency_ms": 88.19734099961352,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2096,7 +2096,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 271.67904000043563,
+    "latency_ms": 261.00990399936563,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(a) Unless earlier terminated as provided below, this Agreement shall remain in effect until the later to occur of the date that is (x) three (3) years from the date hereof and (y) the date on which an affiliate of Freedom Mortgage is not acting as the external manager of Cherry Hill.\" [S1]"
@@ -2110,7 +2110,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 225.48165999978664,
+    "latency_ms": 227.8182050013129,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2124,7 +2124,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 106.13851899961446,
+    "latency_ms": 101.13003300102719,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2138,7 +2138,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 144.97185300024285,
+    "latency_ms": 103.93446499983838,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2152,7 +2152,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 113.99699799994778,
+    "latency_ms": 110.32532699937292,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2166,7 +2166,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 100.80022500005725,
+    "latency_ms": 108.22386399922834,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2180,7 +2180,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 269.47735700014164,
+    "latency_ms": 281.7153979995055,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"4. INTELLECTUAL PROPERTY Each party shall exclusively own its respective trademarks and service marks, copyrights, trade secrets, and patents (collectively, the \"Intellectual Property\") and will not have any claim or right to the other party's Intellectual Property by virtue of this Agreement or th"
@@ -2194,7 +2194,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 148.178026000096,
+    "latency_ms": 144.31832799891708,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(C) is subject to a currently effective injunctive or restrictive order or decree relating to the franchise, or under a Federal, State or Canadian franchise, securities, antitrust, trade regulation or trade practice law, resulting from a concluded or pending action or proceeding brought by a public"
@@ -2208,7 +2208,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 100.54621300014333,
+    "latency_ms": 99.51107100096124,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2222,7 +2222,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 78.41005899990705,
+    "latency_ms": 68.76959999863175,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2236,7 +2236,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 386.1730210001042,
+    "latency_ms": 294.2844270000933,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(c) The Services provided shall be performed in a timely, professional and workmanlike manner of a high grade, nature, and quality, and in accordance with any deadlines agreed between Consultant and Company; and (d) Consultant has in place and/or will obtain written agreements with its employees an"
@@ -2250,7 +2250,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 342.11478199995327,
+    "latency_ms": 366.9129360005172,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"All terms of this Agreement will automatically commence on November 1st, 2017, and expire on November 2nd, 2020.\" [S1]"
@@ -2264,7 +2264,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 284.5529000001079,
+    "latency_ms": 322.62048899974616,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The Parties to this Agreement shall be considered independent contractors and neither Party is granted the right or authority to assume or create any obligation on behalf of or in the name of the other.\" [S1] ... \"12. Notification: Except as may be limited by applicable law, each of the Parties her"
@@ -2278,7 +2278,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 123.28787799970087,
+    "latency_ms": 134.15079099831928,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2292,7 +2292,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 294.58142000021326,
+    "latency_ms": 337.7790799986542,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(b) This Agreement shall be binding upon and shall inure to the benefit of the Parties and their respective successors and permitted assigns; provided, however, that neither this Agreement nor any of the rights, interests or obligations hereunder shall be assigned by any Party without the prior wri"
@@ -2306,7 +2306,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 270.29602600032376,
+    "latency_ms": 297.20669200105476,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"18. ASSIGNABILITY The license granted hereunder is specific to the USA MCO and may not be assigned by any act of the USA MCO or by operation of law unless with the written consent of IMedicor.\" [S1]"
@@ -2320,7 +2320,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 298.14837799995075,
+    "latency_ms": 391.6269010005635,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2334,7 +2334,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 71.45630099967093,
+    "latency_ms": 72.29345399900922,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2348,7 +2348,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 240.22369600015736,
+    "latency_ms": 341.73672500037355,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2362,7 +2362,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 290.28214600020874,
+    "latency_ms": 380.0260170010006,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(b) Each Seller agrees that for a period commencing on the Effective Date and ending two years after the Closing Date (the \"Non- Compete Period\"), it shall not, other than solely through its direct or indirect ownership of Buyer's capital stock or any other interests in Buyer, directly, or indirect"
@@ -2376,7 +2376,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 230.53552500005026,
+    "latency_ms": 355.1478879999195,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2390,7 +2390,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 243.3145759996478,
+    "latency_ms": 277.7129580008477,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2404,7 +2404,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 239.04583900002763,
+    "latency_ms": 336.3160640001297,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2418,7 +2418,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 251.37925700028063,
+    "latency_ms": 422.3939610001253,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2432,7 +2432,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 321.5346909996697,
+    "latency_ms": 500.38952300019446,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2446,7 +2446,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 297.01056700014306,
+    "latency_ms": 326.7128799998318,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Each Seller agrees that in the event of a breach of this Agreement, the damage to Buyer will be inestimable and that therefore any remedy at Law or in monetary damages shall be inadequate.\" [S1] ... \"Accordingly, the parties agree that Buyer shall, in addition to monetary damages incurred by reason"
@@ -2460,7 +2460,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 311.48777899989,
+    "latency_ms": 316.0526369993022,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"If either party at any time during the Contract Period shall: (i) fail to make any payment of any sum of money specified in this Agreement to be made; or (ii) fail to observe or perform any of the covenants, agreements or obligations under this Agreement (other than the payment of money), the non-d"
@@ -2474,7 +2474,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 279.6652680003717,
+    "latency_ms": 291.8665389988746,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2488,7 +2488,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 107.20644399998491,
+    "latency_ms": 106.90060500019172,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2502,7 +2502,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 316.67455899969355,
+    "latency_ms": 243.695511999249,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2516,7 +2516,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 95.31687600019723,
+    "latency_ms": 97.06849900067027,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2530,7 +2530,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 289.92926299997634,
+    "latency_ms": 306.6563070005941,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"4.2 The delivery of any notice, direction or other instrument, or a copy thereof, to a party hereunder will be deemed to constitute the representation and warranty of the party who has delivered it to the other party that such delivering party' is authorized to deliver such notice, direction or oth"
@@ -2544,7 +2544,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 127.23856100001285,
+    "latency_ms": 131.33773999834375,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2558,7 +2558,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 255.94564200036984,
+    "latency_ms": 288.85914300008153,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"6.4 Party A hereby expressly undertakes that it waives the right to request amendment and revocation of any term of this Agreement on the ground of material misunderstanding or unconscionability, regardless of whether such request is based on the percentage and amount of payment specified hereunder"
@@ -2572,7 +2572,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 316.80885500009026,
+    "latency_ms": 342.9483759991854,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"4. INTELLECTUAL PROPERTY Each party shall exclusively own its respective trademarks and service marks, copyrights, trade secrets, and patents (collectively, the \"Intellectual Property\") and will not have any claim or right to the other party's Intellectual Property by virtue of this Agreement or th"
@@ -2586,7 +2586,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 101.72697799998787,
+    "latency_ms": 117.84679000083997,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2600,7 +2600,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 116.6552419999789,
+    "latency_ms": 134.49214699903678,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2614,7 +2614,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 98.52454899964869,
+    "latency_ms": 110.36667100052,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2628,7 +2628,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 134.96192399998108,
+    "latency_ms": 146.07200099999318,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2642,7 +2642,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 369.1219119996276,
+    "latency_ms": 348.94185600023775,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"RESELLER SHALL NOT BE LIABLE TO MEDIANET GROUP TECHNOLOGIES OR ANY OTHER PARTY FOR ANY DAMAGES ARISING FROM THIRD PARTY UNAUTHORIZED ACCESS OR USE OF THE MEDIANET GROUP TECHNOLOGIES SERVICE OR ANY IMAGES OBTAINED BY USING THE MEDIANET GROUP TECHNOLOGIES SERVICE.\" [S2] ... \"MEDIANET GROUP TECHNOLOGI"
@@ -2656,7 +2656,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 294.63960399971256,
+    "latency_ms": 305.2776390013605,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2670,7 +2670,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 247.8877300000022,
+    "latency_ms": 232.7339999992546,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"4. After an amiable consideration, the Parties unanimously agree that the establishment of a long-term and close cooperation relationship is in the best interests of the Parties and their beneficiaries.\" [S1] ... \"The non-breaching Party shall waive the right to request termination of this Agreemen"
@@ -2684,7 +2684,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 293.1102229999851,
+    "latency_ms": 336.4320700002281,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"NON COMPETITION AND RIGHT OF FIRST REFUSAL\" [S1] ... \"NON COMPETITION AGREEMENT AND RIGHT OF FIRST OFFER\" [S2]"
@@ -2698,7 +2698,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 92.6337859996238,
+    "latency_ms": 93.01475600113918,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2712,7 +2712,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 111.40301500017813,
+    "latency_ms": 111.60991500037198,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2726,7 +2726,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 238.57145100009802,
+    "latency_ms": 230.43101099938212,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2740,7 +2740,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 375.75579100030154,
+    "latency_ms": 250.33170799906657,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2754,7 +2754,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 340.9840599997551,
+    "latency_ms": 332.9114890002529,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement shall become effective when each party shall have received a counterpart hereof signed by the other party.\" [S1] ... \"Until and unless each party has received a counterpart hereof signed by the other party, this Agreement shall have no effect and none of the parties shall have any ri"
@@ -2768,7 +2768,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 304.9339809999765,
+    "latency_ms": 296.8609360013943,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Company may not permit any third party to use the Association Marks without the express prior written approval of the Association, which may be withheld for any reason.\" [S1] ... \"This Agreement may not be assigned by either Party without the prior written consent of the other Party.\" [S2]"
@@ -2782,7 +2782,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 289.33197400010613,
+    "latency_ms": 248.25346000034187,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -2796,7 +2796,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 244.07341400001314,
+    "latency_ms": 249.45784199917398,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."

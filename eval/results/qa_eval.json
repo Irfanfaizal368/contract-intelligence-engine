@@ -2,6 +2,7 @@
   "dataset": "CUAD v1 test split sample + golden SaaS set",
   "seed": 7,
   "contracts": 20,
+  "questions": 200,
   "systems": {
     "extractive": {
       "cuad": {
@@ -15,8 +16,8 @@
         "citations_rejected_unverifiable": 0,
         "unverifiable_citation_rate": 0.0,
         "degraded_responses": 0,
-        "latency_ms_p50": 271.5,
-        "latency_ms_p95": 448.6,
+        "latency_ms_p50": 277.0,
+        "latency_ms_p95": 423.3,
         "mean_cost_usd": null,
         "mean_input_tokens": 0
       },

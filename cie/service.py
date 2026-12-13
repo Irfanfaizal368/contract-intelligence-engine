@@ -2,7 +2,9 @@
 
 import hashlib
 import logging
+import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 
 from .chunking import chunk_document
@@ -14,13 +16,17 @@ from .parsing import parse_document
 from .qa import (
     SYSTEM_PROMPT,
     Answer,
+    Citation,
+    build_sources_block,
     build_user_prompt,
     extractive_answer,
     injection_warnings,
+    parse_json_object,
     parse_llm_json,
     verify_citations,
 )
-from .retrieval import HybridIndex, index_text
+from .report import REPORT_SYSTEM_PROMPT, TERMS, build_report_prompt, risk_for
+from .retrieval import Hit, HybridIndex, index_text
 from .store import Document, Store
 
 log = logging.getLogger(__name__)
@@ -158,16 +164,134 @@ class Engine:
                 result.mode = "extractive"
 
         if result.mode == "extractive":
-            if weak or (top_rerank is not None and top_rerank < self.settings.extractive_abstain_rerank_score):
-                result.answer, result.found = NOT_FOUND_ANSWER, False
+            result.answer, result.citations = (
+                (NOT_FOUND_ANSWER, []) if weak else self._extractive(question, hits, filenames)
+            )
+            result.found = bool(result.citations)
+            if not result.found:
                 warnings.append("No retrieved clause is a strong match for this question.")
-            else:
-                scorer = self.reranker.score if self.reranker and self.reranker.available else None
-                answer, cits = extractive_answer(question, hits, filenames, scorer)
-                result.answer, result.citations, result.found = answer or NOT_FOUND_ANSWER, cits, bool(cits)
         timings["total_ms"] = (time.perf_counter() - t0) * 1000
         result.timings_ms = {k: round(v, 1) for k, v in timings.items()}
         return result
+
+    def _extractive(
+        self, question: str, hits: list[Hit], filenames: dict[str, str], require=None
+    ) -> tuple[str, list[Citation]]:
+        top = hits[0].scores.get("rerank") if hits else None
+        if not hits or (top is not None and top < self.settings.extractive_abstain_rerank_score):
+            return NOT_FOUND_ANSWER, []
+        scorer = self.reranker.score if self.reranker and self.reranker.available else None
+        answer, cits = extractive_answer(question, hits, filenames, scorer, require)
+        return (answer, cits) if cits else (NOT_FOUND_ANSWER, [])
+
+    def report(self, doc_id: str) -> dict:
+        """Key-terms risk report for one contract. One LLM call for all terms, extractive fallback per term."""
+        doc = self.store.get_document(doc_id)
+        if doc is None:
+            raise NotFound(f"Document '{doc_id}' not found.")
+        t0 = time.perf_counter()
+        filenames = self._filenames()
+        k = self.settings.report_hits_per_term
+        # ONNX inference releases the GIL, so parallel term queries speed up report retrieval.
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            found_hits = pool.map(lambda t: self.search(t.question, [doc_id], top_k=k), TERMS)
+            term_hits = dict(zip((t.key for t in TERMS), found_hits))
+        # Round-robin over terms (best hit of every term first) until the prompt budget is used.
+        union: list[Hit] = []
+        budget = self.settings.report_max_source_chars
+        for rank in range(k):
+            for hits in term_hits.values():
+                if rank < len(hits) and all(hits[rank].chunk.id != u.chunk.id for u in union):
+                    if len(hits[rank].chunk.text) <= budget:
+                        union.append(hits[rank])
+                        budget -= len(hits[rank].chunk.text)
+        timings = {"retrieval_ms": (time.perf_counter() - t0) * 1000}
+        warnings = injection_warnings(union)
+        mode, degraded, usage, llm_terms = "extractive", False, {}, {}
+
+        if self.llm is not None and union:
+            mode = f"llm:{self.llm.name}"
+            try:
+                prompt = build_report_prompt(TERMS, term_hits, union, build_sources_block(union, filenames))
+                out = self.llm.complete(REPORT_SYSTEM_PROMPT, prompt, max_tokens=self.settings.report_max_output_tokens)
+                timings["llm_ms"] = out.latency_ms
+                usage = {"input_tokens": out.input_tokens, "output_tokens": out.output_tokens, "cost_usd": out.cost_usd}
+                data = parse_json_object(out.text)
+                llm_terms = data.get("terms", data)
+                if not isinstance(llm_terms, dict):
+                    raise ValueError("LLM report JSON has no 'terms' object")
+                if not any(isinstance(llm_terms.get(t.key), dict) for t in TERMS):
+                    raise ValueError("LLM report JSON has no usable terms")
+            except (LLMError, ValueError) as exc:
+                log.warning("LLM report failed, falling back to extractive: %s", exc)
+                warnings.append(f"LLM unavailable ({type(exc).__name__}); showing extractive report.")
+                mode, degraded, llm_terms = "extractive", True, {}
+
+        items, rejected_total = [], 0
+        pos = {h.chunk.id: i for i, h in enumerate(union, 1)}
+
+        def extract(t):
+            answer, cits = self._extractive(t.question, term_hits[t.key], filenames, t.anchor)
+            ids = {}
+            for c in cits:
+                ids[c.source_id] = c.source_id = f"S{pos[c.chunk_id]}" if c.chunk_id in pos else c.chunk_id
+            return re.sub(r"\[(S\d+)\]", lambda m: f"[{ids.get(m.group(1), m.group(1))}]", answer), cits
+
+        for t in TERMS:
+            d = llm_terms.get(t.key) if mode != "extractive" else None
+            if isinstance(d, dict):
+                raw = d.get("citations") if isinstance(d.get("citations"), list) else []
+                cits, rejected = verify_citations(raw, union, filenames)
+                rejected_total += rejected
+                answer = str(d.get("answer", "")).strip() if cits else NOT_FOUND_ANSWER
+                if d.get("found") and not cits:
+                    # The model says the clause exists but its quote failed verification: look for verified
+                    # evidence extractively instead of either trusting the model or dropping the term.
+                    answer, cits = extract(t)
+                    if not cits:
+                        answer = f"{NOT_FOUND_ANSWER} (Unverified model answer withheld.)"
+                found = bool(cits) and bool(d.get("found"))
+            else:
+                answer, cits = extract(t)
+                found = bool(cits)
+            risk, reason = risk_for(t, found)
+            items.append(
+                {
+                    "key": t.key,
+                    "label": t.label,
+                    "question": t.question,
+                    "found": found,
+                    "answer": answer,
+                    "risk": risk,
+                    "risk_reason": reason,
+                    "citations": [asdict(c) for c in cits],
+                }
+            )
+        if rejected_total:
+            warnings.append(
+                f"{rejected_total} model citation(s) could not be matched to the contract and were removed."
+            )
+        timings["total_ms"] = (time.perf_counter() - t0) * 1000
+        order = {"high": 0, "review": 1}
+        return {
+            "document_id": doc_id,
+            "filename": doc.filename,
+            "mode": mode,
+            "degraded": degraded,
+            "summary": {
+                "terms": len(items),
+                "found": sum(i["found"] for i in items),
+                "high": sum(i["risk"] == "high" for i in items),
+                "review": sum(i["risk"] == "review" for i in items),
+                "flags": [
+                    i["label"] for i in sorted(items, key=lambda i: order.get(i["risk"], 9)) if i["risk"] in order
+                ],
+            },
+            "items": items,
+            "warnings": warnings,
+            "usage": usage,
+            "timings_ms": {k: round(v, 1) for k, v in timings.items()},
+        }
 
     def health(self) -> dict:
         return {
