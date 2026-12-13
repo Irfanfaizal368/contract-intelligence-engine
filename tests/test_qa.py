@@ -261,3 +261,6 @@ def test_elided_quote_checks_short_numbers():
     text = "Payment is due within thirty (30) days of the invoice date."
     assert locate_elided_quote("due within ... 30 ... days of the invoice", text) is not None
     assert locate_elided_quote("due within ... 60 ... days of the invoice", text) is None
+    fees = "Late payments accrue interest at 1.5% per month on the unpaid balance."
+    assert locate_elided_quote("Late payments accrue ... 5% ... per month on the unpaid balance", fees) is None
+    assert locate_elided_quote("Late payments accrue ... 1.5% ... per month on the unpaid balance", fees) is not None

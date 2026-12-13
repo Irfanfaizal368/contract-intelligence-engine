@@ -126,7 +126,7 @@ def locate_elided_quote(quote: str, text: str) -> tuple[int, int] | None:
     for part in parts:
         frag = part.strip(" .,;")
         if len(frag) < 3:  # short numbers such as "30" must match as a whole token
-            m = re.search(rf"(?<!\w){re.escape(frag)}(?!\w)", text[end or 0 :])
+            m = re.search(rf"(?<![\w.,]){re.escape(frag)}(?!\w|[.,]\d)", text[end or 0 :])
             loc = (m.start(), m.end()) if m else None
         else:
             loc = locate_quote(part, text[end or 0 :])
