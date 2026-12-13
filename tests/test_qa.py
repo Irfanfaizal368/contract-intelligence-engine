@@ -176,6 +176,14 @@ def test_offline_report_finds_key_terms_and_flags_risks(saas_engine):
     assert any("instructions to an AI" in w for w in rep["warnings"])
 
 
+def test_keyword_report_checks_term_anchors_without_question_overlap(engine):
+    clause = "In no event will either party be liable for more than USD 100,000."
+    doc, _ = engine.ingest("terms.txt", clause.encode())
+    cap = _items(engine.report(doc.id))["liability_cap"]
+    assert cap["found"] and cap["risk"] == "ok"
+    assert cap["citations"][0]["quote"] == clause
+
+
 def test_missing_liability_cap_is_high_risk(engine):
     doc, _ = engine.ingest(
         "short.txt",
