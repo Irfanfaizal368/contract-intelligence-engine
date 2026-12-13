@@ -8,11 +8,12 @@ from contextlib import asynccontextmanager
 from dataclasses import asdict
 from pathlib import Path
 
-from fastapi import APIRouter, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import APIRouter, FastAPI, File, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
+from starlette.exceptions import HTTPException
 
 from . import __version__
 from .config import get_settings
@@ -128,7 +129,9 @@ def create_app(engine: Engine | None = None) -> FastAPI:
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException):
-        return error(exc.status_code, "http_error", str(exc.detail), request.state.request_id)
+        response = error(exc.status_code, "http_error", str(exc.detail), request.state.request_id)
+        response.headers.update(exc.headers or {})
+        return response
 
     @app.get("/health")
     def health(request: Request):

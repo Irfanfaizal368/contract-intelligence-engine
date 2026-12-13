@@ -126,7 +126,9 @@ def test_sample_demo_isolated_and_read_only(settings):
         docs = c.get("/documents").json()
         assert len(docs) == 4 and old.id not in {d["id"] for d in docs}
         assert c.get(f"/documents/{old.id}").status_code == 404
-        assert upload(c, "lohas_supply_contract.txt").status_code == 405
-        assert c.delete(f"/documents/{docs[0]['id']}").status_code == 405
+        for response in (upload(c, "lohas_supply_contract.txt"), c.delete(f"/documents/{docs[0]['id']}")):
+            assert response.status_code == 405 and "GET" in response.headers["allow"]
+            err = response.json()["error"]
+            assert err["code"] == "http_error" and err["request_id"] == response.headers["x-request-id"]
         assert len(c.get(f"/documents/{docs[0]['id']}/report").json()["items"]) == 16
         assert c.post("/ask", json={"question": "What is the governing law?"}).status_code == 200
