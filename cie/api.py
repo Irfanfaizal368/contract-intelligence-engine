@@ -74,8 +74,9 @@ def create_app(engine: Engine | None = None) -> FastAPI:
         key = (request.method, "report" if request.url.path.endswith("/report") else request.url.path)
         if not limit or key not in limited:
             return False
-        fwd = request.headers.get("x-forwarded-for", "")
-        ip = fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
+        # Behind a trusted proxy, the last X-Forwarded-For entry is the one the proxy added.
+        fwd = request.headers.get("x-forwarded-for", "") if eng(request).settings.trust_proxy else ""
+        ip = fwd.split(",")[-1].strip() or (request.client.host if request.client else "?")
         now, q = time.monotonic(), hits[ip]
         while q and now - q[0] > 60:
             q.popleft()

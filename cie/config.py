@@ -37,6 +37,7 @@ class Settings(BaseSettings):
 
     # Public-demo protection: max /ask + /report + upload requests per client IP per minute (0 = off).
     rate_limit_per_min: int = 0
+    trust_proxy: bool = False
     # Ingest samples/ at startup so a fresh deployment has contracts to try.
     preload_samples: bool = False
 

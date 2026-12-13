@@ -31,7 +31,12 @@ temporary and requests are rate-limited per visitor. Code, architecture and benc
 def main(space_id: str) -> None:
     api = HfApi(token=os.environ["HF_TOKEN"])
     api.create_repo(space_id, repo_type="space", space_sdk="docker", exist_ok=True)
-    for key, value in {"PORT": "7860", "CIE_PRELOAD_SAMPLES": "true", "CIE_RATE_LIMIT_PER_MIN": "10"}.items():
+    for key, value in {
+        "PORT": "7860",
+        "CIE_PRELOAD_SAMPLES": "true",
+        "CIE_RATE_LIMIT_PER_MIN": "10",
+        "CIE_TRUST_PROXY": "true",
+    }.items():
         api.add_space_variable(space_id, key, value)
     if os.environ.get("CIE_GROQ_API_KEY"):
         api.add_space_secret(space_id, "CIE_GROQ_API_KEY", os.environ["CIE_GROQ_API_KEY"])

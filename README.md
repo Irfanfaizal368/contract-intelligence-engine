@@ -45,7 +45,7 @@ CIE_GROQ_API_KEY=gsk_...           # free tier works; or CIE_OPENAI_API_KEY / CI
 
 Docker: `docker build -t cie . && docker run -p 8000:8000 --env-file .env cie`
 
-Public demo: `CIE_PRELOAD_SAMPLES=true` loads the sample contracts at startup and `CIE_RATE_LIMIT_PER_MIN=10` limits each visitor's questions, uploads and reports (429 `rate_limited`). `scripts/deploy_hf_space.py` deploys to a Hugging Face Docker Space with those settings.
+Public demo: `CIE_PRELOAD_SAMPLES=true` loads the sample contracts at startup and `CIE_RATE_LIMIT_PER_MIN=10` limits each visitor's questions, uploads and reports (429 `rate_limited`). Set `CIE_TRUST_PROXY=true` only behind a proxy you control, so visitors are told apart by `X-Forwarded-For`. `scripts/deploy_hf_space.py` deploys to a Hugging Face Docker Space with those settings.
 
 ## API
 

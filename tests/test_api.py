@@ -92,8 +92,11 @@ def test_rate_limit_applies_to_expensive_endpoints_only(engine):
     r = c.post("/ask", json={"question": "liability cap?"})
     assert r.status_code == 429 and r.json()["error"]["code"] == "rate_limited" and "x-request-id" in r.headers
     assert c.get("/health").status_code == 200
-    other = c.post("/ask", json={"question": "liability cap?"}, headers={"x-forwarded-for": "10.0.0.9"})
-    assert other.status_code != 429
+    spoof = {"x-forwarded-for": "10.0.0.9"}
+    assert c.post("/ask", json={"question": "liability cap?"}, headers=spoof).status_code == 429
+    engine.settings.trust_proxy = True
+    proxied = {"x-forwarded-for": "1.2.3.4, 10.0.0.9"}
+    assert c.post("/ask", json={"question": "liability cap?"}, headers=proxied).status_code != 429
 
 
 def test_preload_samples(settings):
