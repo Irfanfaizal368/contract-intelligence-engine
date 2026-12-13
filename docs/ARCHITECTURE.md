@@ -52,6 +52,14 @@ flowchart LR
 5. **Citation verification.** Each quote is located in the cited chunk: exact match after case/whitespace/quote-style normalisation first, then a fuzzy match (≥85% of characters matched in a span no longer than 1.3× the quote). Unmatched quotes and unknown source IDs are removed and reported in `warnings`. If the model claims `found: true` but no citation survives, the answer is withheld. Verified citations carry absolute character offsets, so the UI highlights the exact span in the original document.
 6. **Response.** Answer, `found`, verified citations (document, section, pages, offsets), the retrieved sources with per-stage scores, warnings, token usage, estimated cost and per-stage timings.
 
+### Risk report (`GET /documents/{id}/report`)
+A first-pass key-terms review of one contract: 16 terms (term/expiry, auto-renewal, non-renewal notice, termination for convenience, governing law, liability cap, uncapped liability, assignment, change of control, non-compete, exclusivity, IP assignment, minimum commitment, liquidated damages, audit rights, insurance). Each term maps to a CUAD category, which is what makes the report measurable (`eval/report_eval.py`).
+1. **Retrieval per term.** Each term has a fixed question (`cie/report.py`); the normal hybrid + rerank search returns its top 3 clauses within the contract.
+2. **One LLM call for all terms.** The per-term hits are merged round-robin (every term's best clause first) and de-duplicated into one source list, capped at `CIE_REPORT_MAX_SOURCE_CHARS` (~4.5k tokens). The prompt lists each term with the sources most relevant to it. One call instead of 16 keeps a report inside a free-tier 8k tokens/min limit and cuts cost and latency.
+3. **Same verification as `/ask`.** Every term's citations are checked against the source text. A term the model marks `found` without a surviving citation is withheld. Quotes shortened with "..." are accepted only if every fragment appears, in order and close together; the citation then covers the real contiguous span, so the displayed quote is still verbatim.
+4. **Offline / fallback.** Without an LLM, or if the call fails, each term is answered extractively. Each term also has an anchor pattern (e.g. exclusivity must say "exclusive" but not "exclusive jurisdiction"; insurance must mention insurance), so a high-scoring but unrelated clause is not reported as evidence.
+5. **Risk rules are explicit code, not model output.** `risk_for()` maps found/missing to `high`, `review`, `ok` or `none`, e.g. a missing liability cap is high risk, a non-compete is high risk, auto-renewal is flagged for review so the non-renewal deadline gets diarised. The UI sorts flags by severity and exports the table as CSV.
+
 ## Failure handling
 
 | Failure | Behaviour |
@@ -65,8 +73,11 @@ flowchart LR
 | LLM timeout, rate limit, 5xx | SDK retries (`CIE_LLM_MAX_RETRIES`, exponential backoff), then the extractive fallback with `degraded: true` and a warning |
 | LLM returns non-JSON or malformed JSON | Lenient parse (strips code fences, extracts the first `{...}`), otherwise the extractive fallback |
 | LLM cites text that is not in the source | Citation removed. If none remain, the answer is withheld |
+| LLM quote shortened with "..." or using typographic dashes | Fragments matched in order and mapped to the real contiguous span; dash variants are normalised |
+| Report prompt larger than the provider's token limit | Sources are capped by `CIE_REPORT_MAX_SOURCE_CHARS`, best clause per term first |
 | Prompt injection inside a contract | Sources are fenced and declared untrusted, matching sentences are flagged in `warnings` and excluded from extractive answers |
 | Embedding/reranker model unavailable | BM25-only / no-rerank mode, reported by `/health` |
+| Public deployment abuse | Optional per-IP limit on `/ask`, `/documents` uploads and reports (`CIE_RATE_LIMIT_PER_MIN`) → 429 `rate_limited` |
 | Unhandled exception | 500 with request ID; stack trace only in server logs |
 
 Every response carries an `x-request-id` header, and each request is logged with method, path, status and latency.

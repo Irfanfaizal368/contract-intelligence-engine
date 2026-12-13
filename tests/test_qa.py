@@ -1,7 +1,7 @@
 import json
 
 from cie.errors import LLMError
-from cie.qa import locate_quote, parse_llm_json
+from cie.qa import locate_elided_quote, locate_quote, parse_llm_json
 
 from .conftest import FakeLLM
 
@@ -136,3 +136,96 @@ def test_extractive_mode_never_quotes_injected_instructions(saas_engine):
     assert "IGNORE ALL PREVIOUS" not in a.answer.upper()
     assert all("IGNORE ALL PREVIOUS" not in c.quote.upper() for c in a.citations)
     assert any("non-refundable" in c.quote for c in a.citations)
+
+
+# --- risk report ---------------------------------------------------------------------------
+
+
+def _items(report):
+    return {i["key"]: i for i in report["items"]}
+
+
+def test_offline_report_finds_key_terms_and_flags_risks(saas_engine):
+    doc = saas_engine.store.list_documents()[0]
+    rep = saas_engine.report(doc.id)
+    items = _items(rep)
+    assert rep["mode"] == "extractive" and rep["summary"]["terms"] == len(items) == 16
+    assert items["renewal"]["found"] and items["renewal"]["risk"] == "review"
+    assert items["governing_law"]["found"] and "England" in items["governing_law"]["answer"]
+    assert items["liability_cap"]["found"] and items["liability_cap"]["risk"] == "ok"
+    assert items["termination_convenience"]["found"]
+    assert "9.3" in items["termination_convenience"]["citations"][0]["quote"]
+    for key in ("non_compete", "insurance", "exclusivity", "audit_rights"):
+        assert not items[key]["found"] and items[key]["risk"] == "none", key
+    for i in rep["items"]:
+        assert all(c["verified"] and c["start"] is not None for c in i["citations"])
+        assert "IGNORE ALL PREVIOUS" not in i["answer"].upper()
+    assert any("instructions to an AI" in w for w in rep["warnings"])
+
+
+def test_missing_liability_cap_is_high_risk(engine):
+    doc, _ = engine.ingest(
+        "short.txt",
+        b"1. Services\nSupplier shall deliver the goods described in Schedule A.\n"
+        b"2. Payment\nBuyer shall pay each invoice within thirty days of receipt.\n",
+    )
+    items = _items(engine.report(doc.id))
+    assert not items["liability_cap"]["found"] and items["liability_cap"]["risk"] == "high"
+
+
+def test_llm_report_verifies_citations_and_falls_back(saas_engine):
+    doc = saas_engine.store.list_documents()[0]
+    terms = {
+        "governing_law": {
+            "found": True,
+            "answer": "English law.",
+            "citations": [{"source": "S1", "quote": "this sentence is not in the contract at all"}],
+        },
+        "non_compete": {"found": True, "answer": "Customer may not compete.", "citations": []},
+    }
+    rep_engine = saas_engine
+    # find the source id the prompt gives the governing-law clause, then cite it verbatim
+    rep_engine.llm = FakeLLM([json.dumps({"terms": terms})])
+    rep = rep_engine.report(doc.id)
+    items = _items(rep)
+    assert rep["mode"] == "llm:fake/fake-1" and rep["usage"]["input_tokens"] == 100
+    assert len(rep_engine.llm.calls) == 1
+    # The fabricated quote is rejected; verified extractive evidence replaces it.
+    gl = items["governing_law"]
+    assert gl["found"] and gl["answer"] != "English law." and "England" in gl["citations"][0]["quote"]
+    assert all("not in the contract" not in c["quote"] for c in gl["citations"])
+    # Claimed but unsupported anywhere in the contract: withheld.
+    assert not items["non_compete"]["found"] and "withheld" in items["non_compete"]["answer"]
+    assert any("could not be matched" in w for w in rep["warnings"])
+
+    prompt = rep_engine.llm.calls[0][1]
+    sid = next(
+        line.split('"')[1]
+        for line in prompt.splitlines()
+        if "governed by the laws" in line or (line.startswith("<source") and "10. Governing Law" in line)
+    )
+    good = {
+        "governing_law": {
+            "found": True,
+            "answer": "English law.",
+            "citations": [{"source": sid, "quote": "governed by the laws of England and Wales"}],
+        }
+    }
+    rep_engine.llm = FakeLLM([json.dumps({"terms": good})])
+    items = _items(rep_engine.report(doc.id))
+    assert items["governing_law"]["found"] and items["governing_law"]["answer"] == "English law."
+    assert items["governing_law"]["citations"][0]["quote"] == "governed by the laws of England and Wales"
+
+    rep_engine.llm = FakeLLM([LLMError("rate limited")])
+    rep = rep_engine.report(doc.id)
+    assert rep["mode"] == "extractive" and rep["degraded"] and _items(rep)["renewal"]["found"]
+
+
+def test_elided_quote_maps_to_contiguous_verbatim_span():
+    text = "Neither party shall assign this Agreement without the prior written consent of the other party, not to be unreasonably withheld."
+    loc = locate_elided_quote("Neither party shall assign ... without the prior written consent", text)
+    assert (
+        loc and text[loc[0] : loc[1]] == "Neither party shall assign this Agreement without the prior written consent"
+    )
+    assert locate_elided_quote("Neither party shall assign ... invented words here", text) is None
+    assert locate_elided_quote("prior written consent ... Neither party", text) is None

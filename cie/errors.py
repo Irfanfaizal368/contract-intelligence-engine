@@ -35,3 +35,8 @@ class NotFound(CIEError):
 class LLMError(CIEError):
     status_code = 502
     code = "llm_error"
+
+
+class RateLimited(CIEError):
+    status_code = 429
+    code = "rate_limited"

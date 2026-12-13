@@ -23,7 +23,7 @@ class FakeLLM(LLM):
         self.responses = list(responses or [])
         self.calls = []
 
-    def complete(self, system, user):
+    def complete(self, system, user, max_tokens=None):
         self.calls.append((system, user))
         r = self.responses.pop(0) if self.responses else json.dumps({"found": False, "answer": "n/a", "citations": []})
         if isinstance(r, Exception):

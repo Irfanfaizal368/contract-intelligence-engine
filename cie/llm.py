@@ -9,7 +9,7 @@ from .errors import LLMError
 DEFAULT_MODELS = {
     "openai": "gpt-4o-mini",
     "anthropic": "claude-haiku-4-5",
-    "groq": "llama-3.3-70b-versatile",
+    "groq": "openai/gpt-oss-120b",
     "gemini": "gemini-2.5-flash",
     "ollama": "llama3.1:8b",
 }
@@ -24,6 +24,7 @@ PRICES = {
     "gpt-4.1-mini": (0.40, 1.60),
     "claude-haiku-4-5": (1.00, 5.00),
     "llama-3.3-70b-versatile": (0.59, 0.79),
+    "openai/gpt-oss-120b": (0.33, 0.71),  # Groq list price, Dec 2026
     "gemini-2.5-flash": (0.30, 2.50),
 }
 
@@ -48,7 +49,7 @@ class LLM:
     provider: str
     model: str
 
-    def complete(self, system: str, user: str) -> LLMResult:  # pragma: no cover - interface
+    def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult:  # pragma: no cover
         raise NotImplementedError
 
     @property
@@ -62,19 +63,23 @@ class OpenAICompatibleLLM(LLM):
 
         self.provider, self.model, self._openai = provider, model, openai
         self.max_tokens = s.llm_max_output_tokens
+        # gpt-oss models spend output tokens on reasoning; "low" keeps JSON answers fast and cheap.
+        effort = s.llm_reasoning_effort if "gpt-oss" in model else None
+        self.extra = {"reasoning_effort": effort} if effort else {}
         self.client = openai.OpenAI(
             api_key=api_key, base_url=base_url, timeout=s.llm_timeout_s, max_retries=s.llm_max_retries
         )
 
-    def complete(self, system: str, user: str) -> LLMResult:
+    def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult:
         t = time.perf_counter()
         try:
             resp = self.client.chat.completions.create(
                 model=self.model,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 temperature=0,
-                max_tokens=self.max_tokens,
+                max_tokens=max_tokens or self.max_tokens,
                 response_format={"type": "json_object"},
+                **self.extra,
             )
         except self._openai.APIError as exc:
             raise LLMError(f"{self.provider} request failed: {type(exc).__name__}: {exc}") from exc
@@ -96,7 +101,7 @@ class AnthropicLLM(LLM):
         self.max_tokens = s.llm_max_output_tokens
         self.client = anthropic.Anthropic(api_key=api_key, timeout=s.llm_timeout_s, max_retries=s.llm_max_retries)
 
-    def complete(self, system: str, user: str) -> LLMResult:
+    def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult:
         t = time.perf_counter()
         try:
             resp = self.client.messages.create(
@@ -104,7 +109,7 @@ class AnthropicLLM(LLM):
                 system=system,
                 messages=[{"role": "user", "content": user}, {"role": "assistant", "content": "{"}],
                 temperature=0,
-                max_tokens=self.max_tokens,
+                max_tokens=max_tokens or self.max_tokens,
             )
         except self._anthropic.APIError as exc:
             raise LLMError(f"anthropic request failed: {type(exc).__name__}: {exc}") from exc

@@ -30,6 +30,15 @@ class Settings(BaseSettings):
     llm_timeout_s: float = 45.0
     llm_max_retries: int = 2
     llm_max_output_tokens: int = 700
+    llm_reasoning_effort: str | None = "low"
+    report_max_output_tokens: int = 3000
+    report_hits_per_term: int = 3
+    report_max_source_chars: int = 18000  # ~4.5k tokens: one report fits an 8k tokens/min free tier
+
+    # Public-demo protection: max /ask + /report + upload requests per client IP per minute (0 = off).
+    rate_limit_per_min: int = 0
+    # Ingest samples/ at startup so a fresh deployment has contracts to try.
+    preload_samples: bool = False
 
     openai_api_key: str | None = None
     anthropic_api_key: str | None = None

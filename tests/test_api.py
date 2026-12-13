@@ -68,3 +68,41 @@ def test_upload_too_large(client, engine):
     engine.settings.max_upload_mb = 0
     r = upload(client, "adversarial_saas_agreement.txt")
     assert r.status_code == 413
+
+
+def test_report_endpoint(client):
+    doc = upload(client, "adversarial_saas_agreement.txt").json()
+    r = client.get(f"/documents/{doc['id']}/report")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["filename"] == "adversarial_saas_agreement.txt" and len(body["items"]) == 16
+    assert {"terms", "found", "high", "review", "flags"} <= body["summary"].keys()
+    missing = client.get("/documents/nope/report")
+    assert missing.status_code == 404 and missing.json()["error"]["code"] == "not_found"
+
+
+def test_rate_limit_applies_to_expensive_endpoints_only(engine):
+    from fastapi.testclient import TestClient
+
+    from cie.api import create_app
+
+    engine.settings.rate_limit_per_min = 2
+    c = TestClient(create_app(engine))
+    assert all(c.post("/ask", json={"question": "liability cap?"}).status_code != 429 for _ in range(2))
+    r = c.post("/ask", json={"question": "liability cap?"})
+    assert r.status_code == 429 and r.json()["error"]["code"] == "rate_limited" and "x-request-id" in r.headers
+    assert c.get("/health").status_code == 200
+    other = c.post("/ask", json={"question": "liability cap?"}, headers={"x-forwarded-for": "10.0.0.9"})
+    assert other.status_code != 429
+
+
+def test_preload_samples(settings):
+    from fastapi.testclient import TestClient
+
+    from cie.api import create_app
+    from cie.service import Engine
+    from cie.store import Store
+
+    settings.preload_samples = True
+    with TestClient(create_app(Engine(settings, llm=None, store=Store(":memory:")))) as c:
+        assert len(c.get("/documents").json()) == 4

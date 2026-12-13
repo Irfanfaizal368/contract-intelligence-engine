@@ -161,8 +161,14 @@ def main():
         print(json.dumps(report["systems"][name], indent=2))
 
     OUT.mkdir(exist_ok=True)
-    (OUT / "qa_eval.json").write_text(json.dumps(report, indent=2))
-    (OUT / "qa_eval_details.json").write_text(json.dumps(details, indent=1))
+    out, out_details = OUT / "qa_eval.json", OUT / "qa_eval_details.json"
+    if out.exists() and out_details.exists():  # keep results of systems not re-run this time
+        old = json.loads(out.read_text())
+        if old.get("seed") == args.seed and old.get("contracts") == args.contracts:
+            report["systems"] = {**old["systems"], **report["systems"]}
+            details = {**json.loads(out_details.read_text()), **details}
+    out.write_text(json.dumps(report, indent=2))
+    out_details.write_text(json.dumps(details, indent=1))
 
 
 if __name__ == "__main__":
