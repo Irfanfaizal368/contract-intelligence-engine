@@ -94,8 +94,14 @@ class HybridIndex:
             raw: dict[str, np.ndarray] = {}
             t = time.perf_counter()
             if mode in ("bm25", "hybrid", "hybrid_rerank") or not self.dense_ready:
-                bm = np.asarray(self._bm25.get_scores(tokenize(query)))[idx]
-                order = idx[np.argsort(-bm, kind="stable")][:candidate_k]
+                tokens = tokenize(query)
+                bm = np.asarray(self._bm25.get_scores(tokens))[idx]
+                ranking_scores = bm
+                if bm.max() <= 0 and (mode == "bm25" or not self.dense_ready):
+                    # Zero/negative IDF can bury matches behind unrelated clauses in small corpora.
+                    terms = set(tokens)
+                    ranking_scores = np.array([sum(t in self._bm25.doc_freqs[i] for t in terms) for i in idx])
+                order = idx[np.argsort(-ranking_scores, kind="stable")][:candidate_k]
                 rankings["bm25"] = [i for i in order if self._score_at(bm, idx, i) > 0] or list(order)
                 raw["bm25"] = dict(zip(idx, bm))
             timings["bm25_ms"] = (time.perf_counter() - t) * 1000

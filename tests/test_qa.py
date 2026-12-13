@@ -133,6 +133,17 @@ def test_single_chunk_keyword_match_with_negative_idf(engine):
     assert engine.ask("What is the earthquake coverage?").found
 
 
+def test_zero_idf_match_ranked_before_candidate_limit(engine):
+    engine.settings.candidate_k = 1
+    engine.ingest(
+        "terms.txt",
+        b"1. Payment\nInvoices are payable within thirty calendar days after receipt.\n"
+        b"2. Insurance\nThe vendor provides earthquake coverage for insured buildings.",
+    )
+    answer = engine.ask("What is the earthquake coverage?", top_k=1)
+    assert answer.found and "earthquake coverage" in answer.citations[0].quote
+
+
 def test_extractive_mode_cites_exact_text(saas_engine):
     a = saas_engine.ask("How long does the provider have to notify a data breach?")
     assert a.mode == "extractive" and a.found
