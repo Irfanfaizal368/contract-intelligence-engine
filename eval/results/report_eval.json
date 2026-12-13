@@ -1,0 +1,307 @@
+{
+  "dataset": "CUAD v1 test split sample",
+  "seed": 11,
+  "contracts": 20,
+  "split": "development",
+  "systems": {
+    "extractive": {
+      "overall": {
+        "pairs": 320,
+        "present": 123,
+        "precision": 0.789,
+        "recall": 0.854,
+        "f1": 0.82,
+        "grounded_rate": 0.707
+      },
+      "by_term": {
+        "expiration": {
+          "pairs": 20,
+          "present": 16,
+          "precision": 0.941,
+          "recall": 1.0,
+          "f1": 0.97,
+          "grounded_rate": 0.812
+        },
+        "renewal": {
+          "pairs": 20,
+          "present": 5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "grounded_rate": 1.0
+        },
+        "renewal_notice": {
+          "pairs": 20,
+          "present": 4,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.333,
+          "grounded_rate": 0.25
+        },
+        "termination_convenience": {
+          "pairs": 20,
+          "present": 6,
+          "precision": 1.0,
+          "recall": 0.833,
+          "f1": 0.909,
+          "grounded_rate": 0.667
+        },
+        "governing_law": {
+          "pairs": 20,
+          "present": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "grounded_rate": 1.0
+        },
+        "liability_cap": {
+          "pairs": 20,
+          "present": 7,
+          "precision": 0.667,
+          "recall": 0.571,
+          "f1": 0.615,
+          "grounded_rate": 0.286
+        },
+        "uncapped_liability": {
+          "pairs": 20,
+          "present": 4,
+          "precision": 0.571,
+          "recall": 1.0,
+          "f1": 0.727,
+          "grounded_rate": 1.0
+        },
+        "anti_assignment": {
+          "pairs": 20,
+          "present": 16,
+          "precision": 0.941,
+          "recall": 1.0,
+          "f1": 0.97,
+          "grounded_rate": 0.875
+        },
+        "change_of_control": {
+          "pairs": 20,
+          "present": 4,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.667,
+          "grounded_rate": 0.25
+        },
+        "non_compete": {
+          "pairs": 20,
+          "present": 6,
+          "precision": 0.667,
+          "recall": 0.667,
+          "f1": 0.667,
+          "grounded_rate": 0.5
+        },
+        "exclusivity": {
+          "pairs": 20,
+          "present": 6,
+          "precision": 0.462,
+          "recall": 1.0,
+          "f1": 0.632,
+          "grounded_rate": 0.5
+        },
+        "ip_assignment": {
+          "pairs": 20,
+          "present": 9,
+          "precision": 0.727,
+          "recall": 0.889,
+          "f1": 0.8,
+          "grounded_rate": 0.444
+        },
+        "minimum_commitment": {
+          "pairs": 20,
+          "present": 6,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "grounded_rate": 0.0
+        },
+        "liquidated_damages": {
+          "pairs": 20,
+          "present": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "grounded_rate": 1.0
+        },
+        "audit_rights": {
+          "pairs": 20,
+          "present": 8,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "grounded_rate": 0.875
+        },
+        "insurance": {
+          "pairs": 20,
+          "present": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "grounded_rate": 1.0
+        }
+      },
+      "seconds_per_contract": {
+        "mean": 4.25,
+        "max": 8.11
+      },
+      "stage_seconds_per_contract": {
+        "retrieval": 4.06,
+        "llm": 0.0
+      },
+      "degraded_reports": 0
+    },
+    "groq/openai/gpt-oss-120b": {
+      "overall": {
+        "pairs": 320,
+        "present": 123,
+        "precision": 0.826,
+        "recall": 0.732,
+        "f1": 0.776,
+        "grounded_rate": 0.707
+      },
+      "by_term": {
+        "expiration": {
+          "pairs": 20,
+          "present": 16,
+          "precision": 0.917,
+          "recall": 0.688,
+          "f1": 0.786,
+          "grounded_rate": 0.688
+        },
+        "renewal": {
+          "pairs": 20,
+          "present": 5,
+          "precision": 0.667,
+          "recall": 0.8,
+          "f1": 0.727,
+          "grounded_rate": 0.8
+        },
+        "renewal_notice": {
+          "pairs": 20,
+          "present": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "grounded_rate": 1.0
+        },
+        "termination_convenience": {
+          "pairs": 20,
+          "present": 6,
+          "precision": 0.625,
+          "recall": 0.833,
+          "f1": 0.714,
+          "grounded_rate": 0.833
+        },
+        "governing_law": {
+          "pairs": 20,
+          "present": 16,
+          "precision": 1.0,
+          "recall": 0.938,
+          "f1": 0.968,
+          "grounded_rate": 0.938
+        },
+        "liability_cap": {
+          "pairs": 20,
+          "present": 7,
+          "precision": 1.0,
+          "recall": 0.714,
+          "f1": 0.833,
+          "grounded_rate": 0.714
+        },
+        "uncapped_liability": {
+          "pairs": 20,
+          "present": 4,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "grounded_rate": 0.75
+        },
+        "anti_assignment": {
+          "pairs": 20,
+          "present": 16,
+          "precision": 0.938,
+          "recall": 0.938,
+          "f1": 0.938,
+          "grounded_rate": 0.938
+        },
+        "change_of_control": {
+          "pairs": 20,
+          "present": 4,
+          "precision": 0.375,
+          "recall": 0.75,
+          "f1": 0.5,
+          "grounded_rate": 0.5
+        },
+        "non_compete": {
+          "pairs": 20,
+          "present": 6,
+          "precision": 0.833,
+          "recall": 0.833,
+          "f1": 0.833,
+          "grounded_rate": 0.833
+        },
+        "exclusivity": {
+          "pairs": 20,
+          "present": 6,
+          "precision": 0.571,
+          "recall": 0.667,
+          "f1": 0.615,
+          "grounded_rate": 0.5
+        },
+        "ip_assignment": {
+          "pairs": 20,
+          "present": 9,
+          "precision": 1.0,
+          "recall": 0.222,
+          "f1": 0.364,
+          "grounded_rate": 0.222
+        },
+        "minimum_commitment": {
+          "pairs": 20,
+          "present": 6,
+          "precision": 1.0,
+          "recall": 0.167,
+          "f1": 0.286,
+          "grounded_rate": 0.0
+        },
+        "liquidated_damages": {
+          "pairs": 20,
+          "present": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "grounded_rate": 0.667
+        },
+        "audit_rights": {
+          "pairs": 20,
+          "present": 8,
+          "precision": 0.667,
+          "recall": 0.5,
+          "f1": 0.571,
+          "grounded_rate": 0.5
+        },
+        "insurance": {
+          "pairs": 20,
+          "present": 7,
+          "precision": 1.0,
+          "recall": 0.857,
+          "f1": 0.923,
+          "grounded_rate": 1.0
+        }
+      },
+      "seconds_per_contract": {
+        "mean": 41.09,
+        "max": 57.72
+      },
+      "degraded_reports": 0,
+      "cost_usd_per_contract": 0.00239,
+      "tokens_per_contract": {
+        "input_tokens": 4714,
+        "output_tokens": 1182
+      }
+    }
+  }
+}

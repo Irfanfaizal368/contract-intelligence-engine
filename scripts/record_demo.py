@@ -45,6 +45,8 @@ async def main():
             record_video_size={"width": 1440, "height": 860},
         )
         page = await ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
         await page.goto("http://localhost:8001/")
         await page.wait_for_function("!document.querySelector('#status').textContent.includes('connecting')")
         llm = await page.evaluate("fetch('/health').then(r => r.json()).then(h => h.llm)")
@@ -87,8 +89,8 @@ async def main():
         await page.click("#docs li:has-text('adversarial_saas') [data-rep]")
         await page.wait_for_selector("table.report", timeout=180000)
         await page.wait_for_timeout(2500)
-        await caption(page, "Risk rules flag what needs attention: auto-renewal, liabilities outside the cap")
-        await page.click("table.report tr:has-text('Uncapped liability')")
+        await caption(page, "Fixed risk rules flag what needs attention; click a row to see its clause")
+        await page.click("table.report tr:has(.risk.high), table.report tr:has(.risk.review) >> nth=0")
         await page.wait_for_timeout(3000)
         await page.evaluate("document.querySelector('table.report tr:last-child').scrollIntoView({block: 'end'})")
         await caption(page, "Terms the contract doesn't contain are reported as not found, not guessed")
@@ -96,6 +98,8 @@ async def main():
         await page.wait_for_timeout(1500)
         await ctx.close()
         await b.close()
+    if errors:
+        raise SystemExit(f"JavaScript errors during the demo: {errors}")
     v = glob.glob(f"{OUT}/*.webm")[0]
     print(v)
 

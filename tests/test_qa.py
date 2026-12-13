@@ -229,3 +229,29 @@ def test_elided_quote_maps_to_contiguous_verbatim_span():
     )
     assert locate_elided_quote("Neither party shall assign ... invented words here", text) is None
     assert locate_elided_quote("prior written consent ... Neither party", text) is None
+
+
+def test_openai_compatible_retries_without_json_mode_on_json_validation_error(settings):
+    import httpx
+    import openai
+
+    from cie.llm import OpenAICompatibleLLM
+
+    llm = OpenAICompatibleLLM("groq", "k", "openai/gpt-oss-20b", "http://localhost:9", settings)
+    calls = []
+
+    def create(**kw):
+        calls.append(kw)
+        if "response_format" in kw:
+            req = httpx.Request("POST", "http://localhost:9")
+            raise openai.BadRequestError(
+                "Failed to generate JSON", response=httpx.Response(400, request=req), body=None
+            )
+        usage = type("U", (), {"prompt_tokens": 10, "completion_tokens": 5})()
+        msg = type("M", (), {"content": '{"answer": "ok"}'})()
+        return type("R", (), {"usage": usage, "choices": [type("C", (), {"message": msg})()]})()
+
+    llm.client.chat.completions.create = create
+    out = llm.complete("s", "u")
+    assert out.text == '{"answer": "ok"}' and len(calls) == 2 and "response_format" not in calls[1]
+    assert calls[0]["reasoning_effort"] == "low"

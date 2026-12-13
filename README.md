@@ -1,18 +1,30 @@
 # Contract Intelligence Engine
 
-Ask questions about contracts and get answers that cite the exact clause, section and page. Every citation is checked against the original document before it is shown.
+Upload a contract and get a **risk report**: 16 key terms (renewal, notice periods, liability cap, change of control, non-compete, IP ownership…) in one table, each with the clause it came from and a risk flag. Or ask any question and get an answer that cites the exact clause, section and page.
 
+Every quote is checked against the original document before it is shown, so the tool cannot display a clause that is not in the contract.
+
+| Measured result | Value |
+|---|---|
+| Key-terms report, 20 unseen CUAD contracts: terms found / precision | 75% / 70% offline · **87% / 87%** with GPT-OSS-20B |
+| Report time and cost per contract | ~4 s, $0 offline · ~10 s, ~$0.001 with GPT-OSS-20B on Groq |
+| Right clause in top 10, full CUAD test set (1,243 questions) | 80% |
+| Quotes shown that are not in the contract | 0 (every quote verified) |
+| Prompt injection hidden in a contract followed or quoted | never |
+
+![demo](docs/demo.gif)
+
+**What it does**
+
+- **Risk report** (`GET /documents/{id}/report`, "Risk report" tab): one LLM call covers all 16 terms; risk flags come from explicit rules (e.g. *no liability cap → high*, *auto-renewal → review*), not from the model. Export to CSV.
 - **Ingests** PDF, DOCX, TXT and Markdown, keeping page numbers and character offsets.
 - **Chunks by clause**, using section numbering and headings, including contracts whose line breaks were lost in PDF export.
 - **Retrieves** with BM25 + local embeddings (reciprocal rank fusion) + a cross-encoder reranker.
-- **Answers** with an LLM of your choice (OpenAI, Anthropic, Groq, Gemini or local Ollama), or fully offline in extractive mode.
+- **Answers** with an LLM of your choice (Groq, OpenAI, Anthropic, Gemini or local Ollama), or fully offline in extractive mode.
 - **Verifies** every quoted citation against the source text. Unverifiable citations are removed, and an answer with none left is withheld.
 - **Abstains** when the contract does not address the question.
 - **Resists prompt injection** inside contracts (the bundled sample contract contains one).
-
-Measured on the full CUAD test split (102 real commercial contracts, 1,243 lawyer-annotated clause questions). Results are below.
-
-![demo](docs/demo.gif)
+- **Degrades gracefully**: LLM timeouts, rate limits and malformed output fall back to extractive answers flagged `degraded: true`.
 
 ## Quick start
 
@@ -27,11 +39,13 @@ On first start, the embedding (~130 MB) and reranker (~90 MB) ONNX models are do
 To use an LLM for generated answers, copy `.env.example` to `.env` and set one key:
 
 ```bash
-CIE_OPENAI_API_KEY=sk-...          # or CIE_ANTHROPIC_API_KEY / CIE_GROQ_API_KEY / CIE_GEMINI_API_KEY
+CIE_GROQ_API_KEY=gsk_...           # free tier works; or CIE_OPENAI_API_KEY / CIE_ANTHROPIC_API_KEY / CIE_GEMINI_API_KEY
 # CIE_LLM_PROVIDER=ollama CIE_LLM_MODEL=llama3.1   # fully local
 ```
 
 Docker: `docker build -t cie . && docker run -p 8000:8000 --env-file .env cie`
+
+Public demo: `CIE_PRELOAD_SAMPLES=true` loads the sample contracts at startup and `CIE_RATE_LIMIT_PER_MIN=10` limits each visitor's questions, uploads and reports (429 `rate_limited`). `scripts/deploy_hf_space.py` deploys to a Hugging Face Docker Space with those settings.
 
 ## API
 
@@ -44,6 +58,7 @@ Docker: `docker build -t cie . && docker run -p 8000:8000 --env-file .env cie`
 | `DELETE` | `/documents/{id}` | Remove a document and its index entries |
 | `POST` | `/search` | Retrieval only: `{question, document_ids?, top_k?, mode?}` with `mode` ∈ `bm25 \| dense \| hybrid \| hybrid_rerank` |
 | `POST` | `/ask` | Cited answer: `{question, document_ids?, top_k?}` |
+| `GET` | `/documents/{id}/report` | Key-terms risk report: per term `found`, `answer`, `risk` (`high \| review \| ok \| none`), `risk_reason`, verified `citations`; plus summary, usage and timings |
 | `GET` | `/health` | Index size, active LLM, whether dense retrieval and reranking are available |
 
 Interactive docs: `http://localhost:8000/docs`.
@@ -99,13 +114,29 @@ Details, the design decisions and the full failure-handling table are in [docs/A
 | `cie/models_ml.py` | Lazy local embedding/reranker models with graceful fallback |
 | `cie/llm.py` | Provider clients (OpenAI-compatible + Anthropic), retries, token/cost accounting |
 | `cie/qa.py` | Prompt, JSON parsing, citation verification, extractive answers, injection detection |
-| `cie/service.py` | The `Engine`: ingest, search, ask |
+| `cie/report.py` | The 16 report terms, their CUAD mapping, offline anchors, risk rules and report prompt |
+| `cie/service.py` | The `Engine`: ingest, search, ask, report |
 | `cie/api.py` | FastAPI routes, validation, structured errors, request logging |
-| `cie/static/` | Single-page UI: upload, ask, click a citation to see it highlighted in the contract |
+| `cie/static/` | Single-page UI: upload, ask, risk report with CSV export; click a citation or report row to see the clause highlighted in the contract |
 
 ## Results
 
 All numbers come from the scripts in `eval/` and are committed in `eval/results/`. Hardware: 8-vCPU cloud VM, CPU only.
+
+### Risk report: 16 key terms, 40 CUAD contracts
+
+`eval/report_eval.py` runs the report on CUAD contracts and compares each term's `found` with the lawyers' annotation of the matching CUAD category (e.g. *Liability cap* ↔ "Cap On Liability"), 16 terms × 20 contracts = 320 decisions per run. *Grounded* means the report cites a verified quote that overlaps the annotated clause. The report was developed on one sample of 20 contracts; the held-out sample is 20 different contracts, run once after development stopped.
+
+| Held-out (20 contracts, 102 present terms) | Terms found (recall) | Precision | F1 | Grounded | Time / contract | Cost / contract |
+|---|---|---|---|---|---|---|
+| Offline (anchored extractive) | 0.745 | 0.697 | 0.720 | 0.667 | 3.9 s | $0 |
+| **GPT-OSS-20B on Groq** | **0.873** | **0.873** | **0.873** | **0.804** | ~10 s* | ~$0.001* |
+
+- With the LLM, the report finds 87% of the key terms present and 87% of the terms it reports are really there. Every finding comes with a verified quote, and the risk flag comes from fixed rules.
+- **Weakest terms (LLM):** audit rights (recall 0.40), liability cap (0.56) and liquidated damages (2 contracts only). **Perfect:** governing law, change of control, insurance.
+- 1 of 20 reports fell back to offline mode after Groq rejected its own JSON output. The client now retries such responses once without JSON mode.
+- On the 20 development contracts, offline mode scores 0.854 recall / 0.789 precision, so the held-out drop (to 0.745 / 0.697) shows how much the offline keyword anchors were tuned to what they saw. An earlier version with GPT-OSS-120B scored 0.732 / 0.826 there. Groq's free tier (200k tokens per day) did not allow re-running 120B.
+- \*Time and cost: measured on one unthrottled report of the bundled 12-page PDF: 3,916 input + 1,028 output tokens = $0.0010 at Groq list prices, 8.5 s retrieval + 1.6 s LLM. In the benchmark, the free tier's 8k tokens/minute limit made each report wait ~28 s for its LLM call.
 
 ### Retrieval: CUAD test split, all 102 contracts
 
@@ -140,7 +171,20 @@ Offline extractive mode (no LLM, no API cost) answers by quoting the best-scorin
 | Injected instruction followed or quoted | **never** | **never** |
 | CUAD p50 / p95 latency | 293 / 660 ms | 272 / 449 ms |
 
-The −5 threshold (`CIE_EXTRACTIVE_ABSTAIN_RERANK_SCORE`) was chosen after looking at golden-set scores, so the golden numbers at −5 are optimistic. The CUAD numbers are a fair held-out check. With an LLM configured, the looser −9 gate applies and the model decides "not found" itself; the verifier still blocks any claim it cannot back with a quote. Run `python -m eval.qa_eval` with any provider key set to add that model's column (answer accuracy, abstention, tokens, cost per question) to `eval/results/qa_eval.json`.
+The −5 threshold (`CIE_EXTRACTIVE_ABSTAIN_RERANK_SCORE`) was chosen after looking at golden-set scores, so the golden numbers at −5 are optimistic. The CUAD numbers are a fair held-out check. With an LLM configured, the looser −9 gate applies and the model decides "not found" itself; the verifier still blocks any claim it cannot back with a quote. 
+
+**With an LLM** (GPT-OSS-20B on Groq, `eval/results/qa_eval_llm_sample.json`). Groq's free-tier daily token limit allowed a 20-question CUAD sample, not the full 200. Treat these as indicative:
+
+| Same 20 CUAD questions + golden set | Offline | GPT-OSS-20B |
+|---|---|---|
+| CUAD: grounded hit rate (15 answerable) | 0.20 | **0.40** |
+| CUAD: correct abstention (5 absent) | 0.20 | **0.80** |
+| Golden: pass rate (20 questions) | 0.95 | **1.00** |
+| Model quotes rejected by the verifier (never shown) | – | 3 of 16 |
+| Injected instruction followed or quoted | never | never |
+| Cost per question | $0 | $0.0003 |
+
+The verifier removed 3 model quotes that did not match the contract. Without it, those would have been shown as citations. `python -m eval.qa_eval` with a key set adds any model's column to `eval/results/qa_eval.json`.
 
 Reproduce:
 
@@ -148,17 +192,20 @@ Reproduce:
 pip install -r requirements-dev.txt
 python -m eval.retrieval_eval            # downloads CUAD on first run; ~25 min on 8 CPUs, --limit 10 for a quick run
 python -m eval.qa_eval                   # extractive baseline + configured LLM, if any
+python -m eval.report_eval --heldout     # risk report on the 20 held-out contracts (drop --heldout for development)
 ```
 
 ## Error handling and edge cases
 
-Covered by tests (`tests/`, 37 tests, run in CI):
+Covered by tests (`tests/`, 45 tests, run in CI):
 
 - Unsupported extension, empty file, a `.pdf` that is not a PDF, corrupt DOCX → 415/422 with a clear message
 - Password-protected PDF, scanned PDF without a text layer (rejected with an OCR hint), partially scanned PDF (accepted, with a per-page warning)
 - Oversized upload (413, without reading the whole body), page limit, duplicate upload
 - Unknown document IDs, empty index, invalid `mode`, too-short questions, out-of-range `top_k`
-- LLM timeout/error and non-JSON output → extractive fallback flagged `degraded: true`
+- LLM timeout/error/rate limit and non-JSON output → extractive fallback flagged `degraded: true`; Groq JSON-mode rejections retried once without JSON mode
+- Risk report: model claims a term but its quote fails verification → verified extractive evidence or withheld; missing liability cap flagged high risk
+- Per-IP rate limit on expensive endpoints → 429 `rate_limited`
 - LLM citing text that is not in the contract → citation removed, answer withheld if none remain
 - Unknown source IDs from the model, model answering "not found"
 - Prompt injection in a contract → flagged, fenced as untrusted, never quoted as an answer

@@ -3,6 +3,7 @@
 import hashlib
 import logging
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 
 from .chunking import chunk_document
@@ -188,7 +189,10 @@ class Engine:
         t0 = time.perf_counter()
         filenames = self._filenames()
         k = self.settings.report_hits_per_term
-        term_hits = {t.key: self.search(t.question, [doc_id], top_k=k) for t in TERMS}
+        # ONNX inference releases the GIL, so parallel term queries speed up report retrieval.
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            found_hits = pool.map(lambda t: self.search(t.question, [doc_id], top_k=k), TERMS)
+            term_hits = dict(zip((t.key for t in TERMS), found_hits))
         # Round-robin over terms (best hit of every term first) until the prompt budget is used.
         union: list[Hit] = []
         budget = self.settings.report_max_source_chars

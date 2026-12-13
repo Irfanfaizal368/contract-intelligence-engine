@@ -43,63 +43,7 @@ $("#docs").addEventListener("click", async (e) => {
   if (!id || !confirm("Delete this contract and its index?")) return;
   await api(`/documents/${id}`, { method: "DELETE" });
   textCache.delete(id);
-  function tab(id) {
-  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === id));
-  $("#ask-view").hidden = id !== "ask-view"; $("#report-view").hidden = id !== "report-view";
-}
-document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => tab(t.dataset.tab)));
-
-const RISK = { high: "High risk", review: "Review", ok: "Found", none: "Not found" };
-let lastReport = null;
-
-$("#report-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const id = $("#report-doc").value;
-  if (!id) { $("#report-out").innerHTML = '<div class="error">Upload a contract first.</div>'; return; }
-  const btn = $("#report-btn"); btn.disabled = true; btn.textContent = "Analysing...";
-  $("#report-out").innerHTML = '<p class="hint">Checking 16 key terms...</p>';
-  try { renderReport(await api(`/documents/${id}/report`)); }
-  catch (err) { $("#report-out").innerHTML = `<div class="error">${esc(err.message)}</div>`; }
-  finally { btn.disabled = false; btn.textContent = "Generate report"; }
-});
-
-function renderReport(r) {
-  lastReport = r;
-  const s = r.summary, t = r.timings_ms || {};
-  const cost = r.usage?.cost_usd != null ? ` · $${r.usage.cost_usd.toFixed(4)}` : "";
-  $("#report-out").innerHTML = `
-    <div class="meta">${esc(r.mode)}${r.degraded ? " (fallback)" : ""} · ${(t.total_ms / 1000).toFixed(1)} s${cost}</div>
-    ${(r.warnings || []).map((w) => `<div class="warning">${esc(w)}</div>`).join("")}
-    <div class="summary">
-      <span class="pill high">${s.high} high risk</span><span class="pill review">${s.review} to review</span>
-      <span class="pill">${s.found}/${s.terms} terms found</span>
-      <button type="button" id="csv-btn" class="link">Download CSV</button>
-    </div>
-    <table class="report"><thead><tr><th>Term</th><th>Finding</th><th>Risk</th></tr></thead><tbody>
-    ${r.items.map((i, n) => `<tr data-n="${n}" class="${i.citations.length ? "clickable" : ""}">
-      <td>${esc(i.label)}</td>
-      <td>${i.citations.length ? esc(i.answer.replace(/\s*\[S\d+\]/g, "")) : '<span class="hint">Not found</span>'}
-        ${i.citations.length ? `<span class="loc">§ ${esc(i.citations[0].section.split(" > ")[0])} · p.${i.citations[0].page_start}</span>` : ""}</td>
-      <td><span class="risk ${i.risk}">${RISK[i.risk]}</span>${i.risk_reason && i.risk !== "none" ? `<span class="loc">${esc(i.risk_reason)}</span>` : ""}</td>
-    </tr>`).join("")}
-    </tbody></table>`;
-  $("#report-out tbody").onclick = (e) => {
-    const row = e.target.closest("tr"); const c = row && r.items[+row.dataset.n].citations[0];
-    if (c) show(c.document_id, c.filename, c.start, c.end, "mark");
-  };
-  $("#csv-btn").onclick = () => downloadCsv(r);
-}
-
-function downloadCsv(r) {
-  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const rows = [["term", "found", "risk", "risk_reason", "answer", "section", "page", "quote"]].concat(
-    r.items.map((i) => { const c = i.citations[0] || {}; return [i.label, i.found, i.risk, i.risk_reason, i.answer, c.section, c.page_start, c.quote]; }));
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([rows.map((x) => x.map(q).join(",")).join("\n")], { type: "text/csv" }));
-  a.download = `${r.filename.replace(/\.[^.]+$/, "")}-risk-report.csv`; a.click();
-}
-
-refreshDocs();
+  refreshDocs();
 });
 
 $("#file").addEventListener("change", async (e) => {
@@ -113,63 +57,7 @@ $("#file").addEventListener("change", async (e) => {
     } catch (err) { msg.className = "msg err"; msg.textContent = `${file.name}: ${err.message}`; }
   }
   e.target.value = "";
-  function tab(id) {
-  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === id));
-  $("#ask-view").hidden = id !== "ask-view"; $("#report-view").hidden = id !== "report-view";
-}
-document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => tab(t.dataset.tab)));
-
-const RISK = { high: "High risk", review: "Review", ok: "Found", none: "Not found" };
-let lastReport = null;
-
-$("#report-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const id = $("#report-doc").value;
-  if (!id) { $("#report-out").innerHTML = '<div class="error">Upload a contract first.</div>'; return; }
-  const btn = $("#report-btn"); btn.disabled = true; btn.textContent = "Analysing...";
-  $("#report-out").innerHTML = '<p class="hint">Checking 16 key terms...</p>';
-  try { renderReport(await api(`/documents/${id}/report`)); }
-  catch (err) { $("#report-out").innerHTML = `<div class="error">${esc(err.message)}</div>`; }
-  finally { btn.disabled = false; btn.textContent = "Generate report"; }
-});
-
-function renderReport(r) {
-  lastReport = r;
-  const s = r.summary, t = r.timings_ms || {};
-  const cost = r.usage?.cost_usd != null ? ` · $${r.usage.cost_usd.toFixed(4)}` : "";
-  $("#report-out").innerHTML = `
-    <div class="meta">${esc(r.mode)}${r.degraded ? " (fallback)" : ""} · ${(t.total_ms / 1000).toFixed(1)} s${cost}</div>
-    ${(r.warnings || []).map((w) => `<div class="warning">${esc(w)}</div>`).join("")}
-    <div class="summary">
-      <span class="pill high">${s.high} high risk</span><span class="pill review">${s.review} to review</span>
-      <span class="pill">${s.found}/${s.terms} terms found</span>
-      <button type="button" id="csv-btn" class="link">Download CSV</button>
-    </div>
-    <table class="report"><thead><tr><th>Term</th><th>Finding</th><th>Risk</th></tr></thead><tbody>
-    ${r.items.map((i, n) => `<tr data-n="${n}" class="${i.citations.length ? "clickable" : ""}">
-      <td>${esc(i.label)}</td>
-      <td>${i.citations.length ? esc(i.answer.replace(/\s*\[S\d+\]/g, "")) : '<span class="hint">Not found</span>'}
-        ${i.citations.length ? `<span class="loc">§ ${esc(i.citations[0].section.split(" > ")[0])} · p.${i.citations[0].page_start}</span>` : ""}</td>
-      <td><span class="risk ${i.risk}">${RISK[i.risk]}</span>${i.risk_reason && i.risk !== "none" ? `<span class="loc">${esc(i.risk_reason)}</span>` : ""}</td>
-    </tr>`).join("")}
-    </tbody></table>`;
-  $("#report-out tbody").onclick = (e) => {
-    const row = e.target.closest("tr"); const c = row && r.items[+row.dataset.n].citations[0];
-    if (c) show(c.document_id, c.filename, c.start, c.end, "mark");
-  };
-  $("#csv-btn").onclick = () => downloadCsv(r);
-}
-
-function downloadCsv(r) {
-  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const rows = [["term", "found", "risk", "risk_reason", "answer", "section", "page", "quote"]].concat(
-    r.items.map((i) => { const c = i.citations[0] || {}; return [i.label, i.found, i.risk, i.risk_reason, i.answer, c.section, c.page_start, c.quote]; }));
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([rows.map((x) => x.map(q).join(",")).join("\n")], { type: "text/csv" }));
-  a.download = `${r.filename.replace(/\.[^.]+$/, "")}-risk-report.csv`; a.click();
-}
-
-refreshDocs();
+  refreshDocs();
 });
 
 $("#examples").innerHTML = EXAMPLES.map((q) => `<button type="button">${esc(q)}</button>`).join("");

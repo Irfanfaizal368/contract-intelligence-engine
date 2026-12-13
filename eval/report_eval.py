@@ -85,6 +85,7 @@ def run(engine, contracts, doc_ids, gold):
     }
     if costs:
         summary["cost_usd_per_contract"] = round(statistics.mean(costs), 5)
+    if any(p["usage"] for p in per_contract):
         summary["tokens_per_contract"] = {
             k: round(statistics.mean(p["usage"].get(k, 0) for p in per_contract))
             for k in ("input_tokens", "output_tokens")

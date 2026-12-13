@@ -72,6 +72,8 @@ A first-pass key-terms review of one contract: 16 terms (term/expiry, auto-renew
 | Invalid request body | 422 `validation_error` naming the field |
 | LLM timeout, rate limit, 5xx | SDK retries (`CIE_LLM_MAX_RETRIES`, exponential backoff), then the extractive fallback with `degraded: true` and a warning |
 | LLM returns non-JSON or malformed JSON | Lenient parse (strips code fences, extracts the first `{...}`), otherwise the extractive fallback |
+| Provider rejects its own JSON-mode output (Groq `Failed to generate JSON`) | One retry without JSON mode, then the lenient parser |
+| Model claims a term exists but its quote fails verification (report) | Anchored extractive search for verified evidence; withheld if none |
 | LLM cites text that is not in the source | Citation removed. If none remain, the answer is withheld |
 | LLM quote shortened with "..." or using typographic dashes | Fragments matched in order and mapped to the real contiguous span; dash variants are normalised |
 | Report prompt larger than the provider's token limit | Sources are capped by `CIE_REPORT_MAX_SOURCE_CHARS`, best clause per term first |

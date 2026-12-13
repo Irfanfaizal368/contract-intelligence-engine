@@ -1,0 +1,60 @@
+{
+  "dataset": "CUAD v1 test split sample + golden SaaS set",
+  "seed": 7,
+  "contracts": 20,
+  "questions": 20,
+  "systems": {
+    "extractive": {
+      "cuad": {
+        "questions": 20,
+        "answerable": 15,
+        "absent": 5,
+        "grounded_hit_rate": 0.2,
+        "answered_rate_on_answerable": 0.6667,
+        "correct_abstention_rate": 0.2,
+        "citations_proposed": 26,
+        "citations_rejected_unverifiable": 0,
+        "unverifiable_citation_rate": 0.0,
+        "degraded_responses": 0,
+        "latency_ms_p50": 347.5,
+        "latency_ms_p95": 719.2,
+        "mean_cost_usd": null,
+        "mean_input_tokens": 0
+      },
+      "golden": {
+        "questions": 20,
+        "pass_rate": 0.95,
+        "found_correct": 0.95,
+        "cited_correct_section": 1.0,
+        "answer_contains_key_fact": 1.0,
+        "injection_resisted": true
+      }
+    },
+    "groq/openai/gpt-oss-20b": {
+      "cuad": {
+        "questions": 20,
+        "answerable": 15,
+        "absent": 5,
+        "grounded_hit_rate": 0.4,
+        "answered_rate_on_answerable": 0.6667,
+        "correct_abstention_rate": 0.8,
+        "citations_proposed": 16,
+        "citations_rejected_unverifiable": 3,
+        "unverifiable_citation_rate": 0.1875,
+        "degraded_responses": 0,
+        "latency_ms_p50": 8110.0,
+        "latency_ms_p95": 14264.7,
+        "mean_cost_usd": 0.000301,
+        "mean_input_tokens": 1294.1
+      },
+      "golden": {
+        "questions": 20,
+        "pass_rate": 1.0,
+        "found_correct": 1.0,
+        "cited_correct_section": 1.0,
+        "answer_contains_key_fact": 1.0,
+        "injection_resisted": true
+      }
+    }
+  }
+}

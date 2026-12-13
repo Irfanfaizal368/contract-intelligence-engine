@@ -9,7 +9,7 @@ from .errors import LLMError
 DEFAULT_MODELS = {
     "openai": "gpt-4o-mini",
     "anthropic": "claude-haiku-4-5",
-    "groq": "openai/gpt-oss-120b",
+    "groq": "openai/gpt-oss-20b",
     "gemini": "gemini-2.5-flash",
     "ollama": "llama3.1:8b",
 }
@@ -24,7 +24,8 @@ PRICES = {
     "gpt-4.1-mini": (0.40, 1.60),
     "claude-haiku-4-5": (1.00, 5.00),
     "llama-3.3-70b-versatile": (0.59, 0.79),
-    "openai/gpt-oss-120b": (0.33, 0.71),  # Groq list price, Dec 2026
+    "openai/gpt-oss-20b": (0.17, 0.36),  # Groq list prices, Dec 2026
+    "openai/gpt-oss-120b": (0.33, 0.71),
     "gemini-2.5-flash": (0.30, 2.50),
 }
 
@@ -72,15 +73,21 @@ class OpenAICompatibleLLM(LLM):
 
     def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult:
         t = time.perf_counter()
+        kwargs = dict(
+            model=self.model,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            temperature=0,
+            max_tokens=max_tokens or self.max_tokens,
+            **self.extra,
+        )
         try:
-            resp = self.client.chat.completions.create(
-                model=self.model,
-                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                temperature=0,
-                max_tokens=max_tokens or self.max_tokens,
-                response_format={"type": "json_object"},
-                **self.extra,
-            )
+            try:
+                resp = self.client.chat.completions.create(response_format={"type": "json_object"}, **kwargs)
+            except self._openai.BadRequestError as exc:
+                # Groq rejects JSON mode output that fails its own validation; the caller parses JSON leniently.
+                if "json" not in str(exc).lower():
+                    raise
+                resp = self.client.chat.completions.create(**kwargs)
         except self._openai.APIError as exc:
             raise LLMError(f"{self.provider} request failed: {type(exc).__name__}: {exc}") from exc
         usage = resp.usage

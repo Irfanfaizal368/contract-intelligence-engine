@@ -124,6 +124,7 @@ def main():
     ap.add_argument("--absent", type=int, default=50, help="absent-clause questions to sample")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--skip-extractive", action="store_true")
+    ap.add_argument("--out", default="qa_eval", help="results file stem in eval/results/")
     args = ap.parse_args()
 
     settings = Settings()
@@ -148,6 +149,7 @@ def main():
         "dataset": "CUAD v1 test split sample + golden SaaS set",
         "seed": args.seed,
         "contracts": len(contracts),
+        "questions": len(sample),
         "systems": {},
     }
     details = {}
@@ -161,10 +163,14 @@ def main():
         print(json.dumps(report["systems"][name], indent=2))
 
     OUT.mkdir(exist_ok=True)
-    out, out_details = OUT / "qa_eval.json", OUT / "qa_eval_details.json"
+    out, out_details = OUT / f"{args.out}.json", OUT / f"{args.out}_details.json"
     if out.exists() and out_details.exists():  # keep results of systems not re-run this time
         old = json.loads(out.read_text())
-        if old.get("seed") == args.seed and old.get("contracts") == args.contracts:
+        if (old.get("seed"), old.get("contracts"), old.get("questions")) == (
+            args.seed,
+            args.contracts,
+            report.get("questions"),
+        ):
             report["systems"] = {**old["systems"], **report["systems"]}
             details = {**json.loads(out_details.read_text()), **details}
     out.write_text(json.dumps(report, indent=2))
