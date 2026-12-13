@@ -119,7 +119,7 @@ def locate_elided_quote(quote: str, text: str) -> tuple[int, int] | None:
 
     Returns the contiguous span from the first to the last fragment, so the displayed quote is verbatim text.
     """
-    parts = [p for p in ELLIPSIS.split(quote.strip()) if len(p.strip(" .,;")) >= 3]
+    parts = [p for p in ELLIPSIS.split(quote.strip()) if len(p.strip(" .,;")) >= 3 or any(ch.isdigit() for ch in p)]
     if len(parts) < 2:
         return None
     start = end = None

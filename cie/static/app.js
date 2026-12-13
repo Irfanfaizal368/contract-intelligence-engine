@@ -152,9 +152,11 @@ function renderReport(r) {
 }
 
 function downloadCsv(r) {
-  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const q = (v) => { const t = String(v ?? ""); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
+  const all = (cs, f) => cs.map(f).join(" | ");
   const rows = [["term", "found", "risk", "risk_reason", "answer", "section", "page", "quote"]].concat(
-    r.items.map((i) => { const c = i.citations[0] || {}; return [i.label, i.found, i.risk, i.risk_reason, i.answer, c.section, c.page_start, c.quote]; }));
+    r.items.map((i) => [i.label, i.found, i.risk, i.risk_reason, i.answer,
+      all(i.citations, (c) => c.section), all(i.citations, (c) => c.page_start), all(i.citations, (c) => c.quote)]));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([rows.map((x) => x.map(q).join(",")).join("\n")], { type: "text/csv" }));
   a.download = `${r.filename.replace(/\.[^.]+$/, "")}-risk-report.csv`; a.click();
