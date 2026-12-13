@@ -218,6 +218,8 @@ class Engine:
                 llm_terms = data.get("terms", data)
                 if not isinstance(llm_terms, dict):
                     raise ValueError("LLM report JSON has no 'terms' object")
+                if not any(isinstance(llm_terms.get(t.key), dict) for t in TERMS):
+                    raise ValueError("LLM report JSON has no usable terms")
             except (LLMError, ValueError) as exc:
                 log.warning("LLM report failed, falling back to extractive: %s", exc)
                 warnings.append(f"LLM unavailable ({type(exc).__name__}); showing extractive report.")
