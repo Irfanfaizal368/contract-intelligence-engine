@@ -10,7 +10,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 785.4492739998022,
+    "latency_ms": 558.0564030005917,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"\"Control\" means, with respect to any material, Know-How, or intellectual property right, that a Party (a) owns or (b) has a license (other than a license granted to such Party under this Agreement) or other right to such material, Know-How, or intellectual property right, and in each case, has the "
@@ -24,7 +24,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 698.7259520001317,
+    "latency_ms": 355.8514960004686,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"The parties have executed this Agreement on October 30, 2017.\" [S1] ... \"If either party at any time during the Contract Period shall:\" [S3]"
@@ -38,7 +38,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 506.26138700044976,
+    "latency_ms": 277.9903310001828,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement shall renew for successive 1-year periods, after the initial 1 Year Term, if agreed by both parties in writing within 30 days of license expiration.\" [S1] ... \"The parties are independent contractors with respect to each other.\" [S3]"
@@ -52,7 +52,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 413.96678799992515,
+    "latency_ms": 421.9712129997788,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"It shall not be modified or amended except in a writing signed by the parties hereto and specifically referring to this Agreement.\" [S1] ... \"Each party represents and warrants that it has the right, title, interest and authority to enter into this Agreement and to fully perform its obligations her"
@@ -66,7 +66,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 314.02446899937786,
+    "latency_ms": 212.01494300112245,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -80,7 +80,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 111.22174699994503,
+    "latency_ms": 88.83144799983711,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -94,7 +94,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 95.24801299994579,
+    "latency_ms": 83.86882699960552,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -108,7 +108,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 314.26103899957525,
+    "latency_ms": 281.1752659999911,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(d) Any notice, direction or other instrument delivered under this Agreement will be signed by one or more duly authorized officers of the party delivering it.\" [S1]"
@@ -122,7 +122,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 576.5519380001933,
+    "latency_ms": 321.06268600000476,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Nothing herein shall grant a party any right, title or interest in the other party's Intellectual Property, except as explicitly set forth herein.\" [S1] ... \"At no time during or after the Term of this Agreement shall a party challenge or assist others to challenge the other party's Intellectual Pr"
@@ -136,7 +136,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 715.7189919998928,
+    "latency_ms": 515.077736999956,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement, including the Schedules and Exhibits hereto, together with the confidentiality agreements referenced in Section 10.5, and any other documents delivered pursuant hereto or thereto, sets forth the complete, final and exclusive agreement and all the covenants, promises, agreements, war"
@@ -150,7 +150,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 79.7884769999655,
+    "latency_ms": 61.88386299982085,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -164,7 +164,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 283.60736400009046,
+    "latency_ms": 227.37070199946174,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"8.2 The demand for liquidated damages and specific performance in respect of any breach during the Term of Cooperation are all remedies that the non-breaching Party shall have under this Agreement.\" [S1] ... \"4.3 Except as otherwise agreed hereunder, if Party A or its subsidiaries fail to pay the S"
@@ -178,7 +178,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 78.68319299996074,
+    "latency_ms": 62.953417998869554,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -192,7 +192,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 542.3771770001622,
+    "latency_ms": 348.826609999378,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"Each party (the \"RECEIVING PARTY\") acknowledges that by reason of its relationship to the other party (the \"DISCLOSING PARTY\") hereunder, the Receiving Party will have access to certain information and materials, including the terms of this Agreement, concerning the Disclosing Party's business, pla"
@@ -206,7 +206,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 368.78040800002054,
+    "latency_ms": 254.9489769990032,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"3. TERM This Agreement shall commence on the Effective Date of this Agreement and shall remain in effect for a period of 5 years (\"Initial Term\").\" [S1] ... \"Thereafter, this Agreement shall be renewed automatically on a five (5) year basis, unless one party notifies the other of its desire to term"
@@ -220,7 +220,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 326.2637759999052,
+    "latency_ms": 284.3048089998774,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"This Agreement may not be assigned by either party, except (a) to the transferee of substantially all of the business operations of such party (whether by asset sale, stock sale, merger or otherwise) or (b) to any entity that controls, is controlled by or is under common control with such party.\" ["
@@ -234,7 +234,7 @@
     "proposed_citations": 0,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 103.87413800071954,
+    "latency_ms": 95.85850899929937,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "The provided contract text does not appear to address this question."
@@ -248,7 +248,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 273.86907300024177,
+    "latency_ms": 247.82801999936055,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"4. After an amiable consideration, the Parties unanimously agree that the establishment of a long-term and close cooperation relationship is in the best interests of the Parties and their beneficiaries.\" [S1] ... \"The non-breaching Party shall waive the right to request termination of this Agreemen"
@@ -262,7 +262,7 @@
     "proposed_citations": 2,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 385.3505970000697,
+    "latency_ms": 338.7904779992823,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"(d) In addition to the foregoing, each Party agrees that it shall, in all circumstances, use commercially reasonable efforts to mitigate and otherwise minimize its damages, whether direct or indirect, due to, resulting from or arising in connection with any failure by the other Party to comply full"
@@ -276,7 +276,7 @@
     "proposed_citations": 1,
     "rejected_citations": 0,
     "degraded": false,
-    "latency_ms": 423.029798999778,
+    "latency_ms": 291.9031260007614,
     "cost_usd": null,
     "input_tokens": 0,
     "answer": "\"6.1 Prior to the expiration of the Term of Cooperation , this Agreement shall only be terminated upon occurrence of the followingcircumstances:\" [S1]"

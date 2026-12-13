@@ -129,13 +129,13 @@ All numbers come from the scripts in `eval/` and are committed in `eval/results/
 
 | Held-out (20 contracts, 102 present terms) | Terms found (recall) | Precision | F1 | Grounded | Time / contract | Cost / contract |
 |---|---|---|---|---|---|---|
-| Offline (anchored extractive) | 0.745 | 0.697 | 0.720 | 0.667 | 3.9 s | $0 |
+| Offline (anchored extractive) | 0.745 | 0.704 | 0.724 | 0.667 | 4.1 s | $0 |
 | **GPT-OSS-20B on Groq** | **0.873** | **0.873** | **0.873** | **0.804** | ~10 s* | ~$0.001* |
 
 - With the LLM, the report finds 87% of the key terms present and 87% of the terms it reports are really there. Every finding comes with a verified quote, and the risk flag comes from fixed rules.
 - **Weakest terms (LLM):** audit rights (recall 0.40), liability cap (0.56) and liquidated damages (2 contracts only). **Perfect:** governing law, change of control, insurance.
 - 1 of 20 reports fell back to offline mode after Groq rejected its own JSON output. The client now retries such responses once without JSON mode.
-- On the 20 development contracts, offline mode scores 0.854 recall / 0.789 precision, so the held-out drop (to 0.745 / 0.697) shows how much the offline keyword anchors were tuned to what they saw. An earlier version with GPT-OSS-120B scored 0.732 / 0.826 there. Groq's free tier (200k tokens per day) did not allow re-running 120B.
+- On the 20 development contracts, offline mode scores 0.854 recall / 0.795 precision, so the held-out drop (to 0.745 / 0.704) shows how much the offline keyword anchors were tuned to what they saw. An earlier version with GPT-OSS-120B scored 0.732 / 0.826 there. Groq's free tier (200k tokens per day) did not allow re-running 120B.
 - \*Time and cost: measured on one unthrottled report of the bundled 12-page PDF: 3,916 input + 1,028 output tokens = $0.0010 at Groq list prices, 8.5 s retrieval + 1.6 s LLM. In the benchmark, the free tier's 8k tokens/minute limit made each report wait ~28 s for its LLM call.
 
 ### Retrieval: CUAD test split, all 102 contracts

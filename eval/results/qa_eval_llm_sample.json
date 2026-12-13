@@ -16,8 +16,8 @@
         "citations_rejected_unverifiable": 0,
         "unverifiable_citation_rate": 0.0,
         "degraded_responses": 0,
-        "latency_ms_p50": 347.5,
-        "latency_ms_p95": 719.2,
+        "latency_ms_p50": 279.6,
+        "latency_ms_p95": 517.2,
         "mean_cost_usd": null,
         "mean_input_tokens": 0
       },

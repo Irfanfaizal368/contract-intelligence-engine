@@ -38,7 +38,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"This Agreement shall be governed by and interpreted under the laws of the Commonwealth of Pennsylvania without regard to its conflicts of law provisions.\" [S1]"
+   "answer": "\"This Agreement shall be governed by and interpreted under the laws of the Commonwealth of Pennsylvania without regard to its conflicts of law provisions.\" [S3]"
   },
   {
    "contract": "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement",
@@ -78,7 +78,7 @@
    "present": true,
    "found": true,
    "grounded": false,
-   "answer": "\"6.9. Except as set forth in Sections 4.3 [Non-Competition] and 5.8 [Non-Competition], nothing in this Agreement shall be construed as preventing either party from developing other co-branded versions of its materials, data, information and content.\" [S1]"
+   "answer": "\"6.9. Except as set forth in Sections 4.3 [Non-Competition] and 5.8 [Non-Competition], nothing in this Agreement shall be construed as preventing either party from developing other co-branded versions of its materials, data, information and content.\" [S7]"
   },
   {
    "contract": "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement",
@@ -86,7 +86,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"2.3. PaperExchange hereby grants VerticalNet an exclusive license to use, modify, enhance, reproduce, display, perform and transmit the PaperExchange Content, subject to and in accordance with the terms, conditions and provisions of this Agreement.\" [S1] ... \"All payments required under this Agreem"
+   "answer": "\"2.3. PaperExchange hereby grants VerticalNet an exclusive license to use, modify, enhance, reproduce, display, perform and transmit the PaperExchange Content, subject to and in accordance with the terms, conditions and provisions of this Agreement.\" [S8] ... \"All payments required under this Agreem"
   },
   {
    "contract": "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement",
@@ -158,7 +158,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"The Consultant may terminate the Consultation Period at any time upon thirty (30) days' written notice.\" [S2] ... \"The Company may terminate the Consultation Period at any time for Cause (as defined below).\" [S3]"
+   "answer": "\"The Consultant may terminate the Consultation Period at any time upon thirty (30) days' written notice.\" [S14] ... \"The Company may terminate the Consultation Period at any time for Cause (as defined below).\" [S10]"
   },
   {
    "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
@@ -166,7 +166,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Massachusetts without giving effect to any choice or conflict of law provision or rule that would cause the application of laws of any other jurisdiction.\" [S1]"
+   "answer": "\"This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Massachusetts without giving effect to any choice or conflict of law provision or rule that would cause the application of laws of any other jurisdiction.\" [S2]"
   },
   {
    "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
@@ -190,7 +190,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"This Agreement is personal to the Consultant and the Consultant shall not have the right to assign any of Consultant's rights or delegate any of Consultant's duties without the express written consent of the Company.\" [S1] ... \"This Agreement shall be binding upon, and inure to the benefit of, both"
+   "answer": "\"This Agreement is personal to the Consultant and the Consultant shall not have the right to assign any of Consultant's rights or delegate any of Consultant's duties without the express written consent of the Company.\" [S5] ... \"This Agreement shall be binding upon, and inure to the benefit of, both"
   },
   {
    "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
@@ -270,7 +270,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"8.2 It is understood that a subsequent renewal of a five (5) year term will be negotiated in good faith and shall carry terms very close to the original Agreement.\" [S1] ... \"NVOS and HGF may renew the Agreement within two (2) years of the expiry of the initial term upon mutual understanding.\" [S2]"
+   "answer": "\"8.2 It is understood that a subsequent renewal of a five (5) year term will be negotiated in good faith and shall carry terms very close to the original Agreement.\" [S2] ... \"NVOS and HGF may renew the Agreement within two (2) years of the expiry of the initial term upon mutual understanding.\" [S1]"
   },
   {
    "contract": "NOVOINTEGRATEDSCIENCES,INC_12_23_2019-EX-10.1-JOINT VENTURE AGREEMENT",
@@ -318,7 +318,7 @@
    "present": true,
    "found": true,
    "grounded": false,
-   "answer": "\"23.3 This Agreement binds and benefits the parties and their respective heirs, executors, administrators, personal representatives, successors and assigns.\" [S3]"
+   "answer": "\"23.3 This Agreement binds and benefits the parties and their respective heirs, executors, administrators, personal representatives, successors and assigns.\" [S10]"
   },
   {
    "contract": "NOVOINTEGRATEDSCIENCES,INC_12_23_2019-EX-10.1-JOINT VENTURE AGREEMENT",
@@ -398,7 +398,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"(d) Renewal agreement shall be effective on the \"Effective Date\" if it is signed and returned to MMMW by the \"Effective Date.\"\" [S3] ... \"(e) Renewal agreement not signed and received by MMMW by the \"Effective Date\" will suspend all coverage of technical infrastructure support between the \"Effectiv"
+   "answer": "\"(d) Renewal agreement shall be effective on the \"Effective Date\" if it is signed and returned to MMMW by the \"Effective Date.\"\" [S11] ... \"(e) Renewal agreement not signed and received by MMMW by the \"Effective Date\" will suspend all coverage of technical infrastructure support between the \"Effecti"
   },
   {
    "contract": "TRIZETTOGROUPINC_08_18_1999-EX-10.17-TECHNICAL INFRASTRUCTURE MAINTENANCE AGREEMENT",
@@ -422,7 +422,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"(d) This Agreement shall be interpreted in accordance with the laws of the State of Indiana.\" [S1]"
+   "answer": "\"(d) This Agreement shall be interpreted in accordance with the laws of the State of Indiana.\" [S4]"
   },
   {
    "contract": "TRIZETTOGROUPINC_08_18_1999-EX-10.17-TECHNICAL INFRASTRUCTURE MAINTENANCE AGREEMENT",
@@ -446,7 +446,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"(c) The Customer shall not assign or transfer its rights or obligations under this Agreement except with MMMW's prior written consent; any prohibited assignment or transfer shall be void.\" [S1]"
+   "answer": "\"(c) The Customer shall not assign or transfer its rights or obligations under this Agreement except with MMMW's prior written consent; any prohibited assignment or transfer shall be void.\" [S4]"
   },
   {
    "contract": "TRIZETTOGROUPINC_08_18_1999-EX-10.17-TECHNICAL INFRASTRUCTURE MAINTENANCE AGREEMENT",
@@ -470,7 +470,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"MMMW's sole and exclusive obligation under this warranty shall be at its option to repair or exchange any hardware not in satisfactory operating condition.\" [S2]"
+   "answer": "\"MMMW's sole and exclusive obligation under this warranty shall be at its option to repair or exchange any hardware not in satisfactory operating condition.\" [S10]"
   },
   {
    "contract": "TRIZETTOGROUPINC_08_18_1999-EX-10.17-TECHNICAL INFRASTRUCTURE MAINTENANCE AGREEMENT",
@@ -550,7 +550,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"9.9 Applicable Law This IP Agreement and the legal relations among the Parties will be governed by and construed in accordance with the rules and substantive Laws of the State of California, United States of America, without regard to conflicts of law provisions.\" [S1]"
+   "answer": "\"9.9 Applicable Law This IP Agreement and the legal relations among the Parties will be governed by and construed in accordance with the rules and substantive Laws of the State of California, United States of America, without regard to conflicts of law provisions.\" [S4]"
   },
   {
    "contract": "GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.",
@@ -574,7 +574,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"9.3 Successors and Assigns This IP Agreement will be binding upon and inure to the benefit of the Parties hereto and their respective successors and permitted assigns, but will not be assignable or delegable by any Party without the prior written consent of the other Party.\" [S1] ... \"3.3 No Implie"
+   "answer": "\"9.3 Successors and Assigns This IP Agreement will be binding upon and inure to the benefit of the Parties hereto and their respective successors and permitted assigns, but will not be assignable or delegable by any Party without the prior written consent of the other Party.\" [S6] ... \"3.3 No Implie"
   },
   {
    "contract": "GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.",
@@ -582,7 +582,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"Notwithstanding the foregoing, a Party may transfer or assign its rights under this IP Agreement in connection with a merger, acquisition or sale of all or substantially all of its assets, on condition that it provides the 14\" [S1]"
+   "answer": "\"Notwithstanding the foregoing, a Party may transfer or assign its rights under this IP Agreement in connection with a merger, acquisition or sale of all or substantially all of its assets, on condition that it provides the 14\" [S6]"
   },
   {
    "contract": "GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.",
@@ -590,7 +590,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"Transferred Assets, and to make, have made, use, offer to sell, sell, otherwise dispose of, and import Competing Products (including, without limitation, SRAM Products).\" [S1]"
+   "answer": "\"Transferred Assets, and to make, have made, use, offer to sell, sell, otherwise dispose of, and import Competing Products (including, without limitation, SRAM Products).\" [S7]"
   },
   {
    "contract": "GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.",
@@ -678,7 +678,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"18.8 Disputes and Applicable Law This Agreement (including any dispute hereunder) and the documents to be entered into pursuant to it, save as expressly otherwise provided therein, will be governed by and construed in accordance with the Laws of the Netherlands.\" [S1]"
+   "answer": "\"18.8 Disputes and Applicable Law This Agreement (including any dispute hereunder) and the documents to be entered into pursuant to it, save as expressly otherwise provided therein, will be governed by and construed in accordance with the Laws of the Netherlands.\" [S4]"
   },
   {
    "contract": "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT",
@@ -766,7 +766,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"18.12 Insurance Philips shall fully comply with the terms of the Quality Agreement regarding its obligations and responsibilities with respect to maintaining the required level of insurance.\" [S1]"
+   "answer": "\"18.12 Insurance Philips shall fully comply with the terms of the Quality Agreement regarding its obligations and responsibilities with respect to maintaining the required level of insurance.\" [S14]"
   },
   {
    "contract": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
@@ -806,15 +806,15 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"This Agreement shall be governed by, and construed and interpreted in accordance with, the laws of the State of Delaware, without reference to its conflicts of laws principles.\" [S1]"
+   "answer": "\"This Agreement shall be governed by, and construed and interpreted in accordance with, the laws of the State of Delaware, without reference to its conflicts of laws principles.\" [S3]"
   },
   {
    "contract": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
    "term": "liability_cap",
    "present": false,
-   "found": true,
+   "found": false,
    "grounded": false,
-   "answer": "\"(a) Commercial General Liability Insurance - Combined single limit for bodily and property damage of not less than $1,000,000 for each occurrence and $2,000,000 annual aggregate providing: \u25cf Assault and Battery coverage, \u25cf Broad form property damage coverage, \u25cf Broad form contractual liability cove"
+   "answer": "The provided contract text does not appear to address this question."
   },
   {
    "contract": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
@@ -854,7 +854,7 @@
    "present": true,
    "found": true,
    "grounded": false,
-   "answer": "\"This right shall be in addition to and not exclusive of any other remedy available to such other Party at law or in equity.\" [S1]"
+   "answer": "\"This right shall be in addition to and not exclusive of any other remedy available to such other Party at law or in equity.\" [S8]"
   },
   {
    "contract": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
@@ -862,7 +862,7 @@
    "present": true,
    "found": true,
    "grounded": false,
-   "answer": "\"Each Party shall own and retain all right, title and interest in and to all of its Intellectual Property Rights created before or independently from the Development Plan and this Agreement (\"Qualigen Background IP\" and \"Sekisui Background IP,\" respectively).\" [S1] ... \"In the event that any Develop"
+   "answer": "\"Each Party shall own and retain all right, title and interest in and to all of its Intellectual Property Rights created before or independently from the Development Plan and this Agreement (\"Qualigen Background IP\" and \"Sekisui Background IP,\" respectively).\" [S9] ... \"In the event that any Develop"
   },
   {
    "contract": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
@@ -894,7 +894,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"Qualigen, at its own expense, shall procure and maintain during the Term, insurance policies with the minimum coverages set forth below (\"Insurance\").\" [S1] ... \"The Insurance shall be primary for all purposes to other insurance coverage, whether such other insurance is stated to be primary, contri"
+   "answer": "\"Qualigen, at its own expense, shall procure and maintain during the Term, insurance policies with the minimum coverages set forth below (\"Insurance\").\" [S13] ... \"The Insurance shall be primary for all purposes to other insurance coverage, whether such other insurance is stated to be primary, contr"
   },
   {
    "contract": "CHIPMOSTECHNOLOGIESBERMUDALTD_04_18_2016-EX-4.72-Strategic Alliance Agreement",
@@ -934,7 +934,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"3.1 Governing Law and Jurisdiction This Agreement shall be governed by, and construed in accordance with the laws of Taiwan.\" [S2]"
+   "answer": "\"3.1 Governing Law and Jurisdiction This Agreement shall be governed by, and construed in accordance with the laws of Taiwan.\" [S10]"
   },
   {
    "contract": "CHIPMOSTECHNOLOGIESBERMUDALTD_04_18_2016-EX-4.72-Strategic Alliance Agreement",
@@ -958,7 +958,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"3.2 Assignment of Rights and Obligations Neither Party shall assign any rights or obligations provided herein without the prior written consent of the other Party.\" [S1]"
+   "answer": "\"3.2 Assignment of Rights and Obligations Neither Party shall assign any rights or obligations provided herein without the prior written consent of the other Party.\" [S6]"
   },
   {
    "contract": "CHIPMOSTECHNOLOGIESBERMUDALTD_04_18_2016-EX-4.72-Strategic Alliance Agreement",
@@ -1214,7 +1214,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"No Joint Venturer shall be authorized or empowered to mortgage, hypothecate, pledge, sell, or transfer, an interest in the Joint Venture, nor confer on any successor or assignee the right to become a Joint Venturer without the consent of the other Joint Venturer.\" [S1]"
+   "answer": "\"No Joint Venturer shall be authorized or empowered to mortgage, hypothecate, pledge, sell, or transfer, an interest in the Joint Venture, nor confer on any successor or assignee the right to become a Joint Venturer without the consent of the other Joint Venturer.\" [S6]"
   },
   {
    "contract": "ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT",
@@ -1270,7 +1270,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"If requested by a Joint Venturer, the Joint Venture books and records shall be audited as of the close of each year by an independent accountant acceptable to both Joint Venturers.\" [S1]"
+   "answer": "\"If requested by a Joint Venturer, the Joint Venture books and records shall be audited as of the close of each year by an independent accountant acceptable to both Joint Venturers.\" [S10]"
   },
   {
    "contract": "ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT",
@@ -1374,7 +1374,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"infringes or otherwise is covered by the intellectual property of a third party, except for any conflict or infringement which would not have a material adverse effect.\" [S1]"
+   "answer": "\"infringes or otherwise is covered by the intellectual property of a third party, except for any conflict or infringement which would not have a material adverse effect.\" [S11]"
   },
   {
    "contract": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
@@ -1398,7 +1398,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"Monsanto shall have the right to periodically audit or have an independent accountant audit, on Monsanto's behalf, all the Roundup Records.\" [S1] ... \"Upon exercise of its right of audit, and discovery of any disputed item, Monsanto shall provide written notice of dispute to the Agent.\" [S1]"
+   "answer": "\"Monsanto shall have the right to periodically audit or have an independent accountant audit, on Monsanto's behalf, all the Roundup Records.\" [S14] ... \"Upon exercise of its right of audit, and discovery of any disputed item, Monsanto shall provide written notice of dispute to the Agent.\" [S14]"
   },
   {
    "contract": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
@@ -1438,7 +1438,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"(a) At any time that there is no uncompleted Statement of Work outstanding, either party may terminate this Agreement for any or no reason upon fifteen (15) days advance notice to the other.\" [S1]"
+   "answer": "\"(a) At any time that there is no uncompleted Statement of Work outstanding, either party may terminate this Agreement for any or no reason upon fifteen (15) days advance notice to the other.\" [S2]"
   },
   {
    "contract": "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
@@ -1446,7 +1446,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"This Agreement shall be governed by and construed in accordance with the laws of the Arizona, without regard to the conflict of laws provisions thereof.\" [S1]"
+   "answer": "\"This Agreement shall be governed by and construed in accordance with the laws of the Arizona, without regard to the conflict of laws provisions thereof.\" [S3]"
   },
   {
    "contract": "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
@@ -1470,7 +1470,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"Neither party shall assign, transfer, or subcontract this Agreement or any of its obligations hereunder without the other party's express, prior written consent, which will not be unreasonably withheld.\" [S1]"
+   "answer": "\"Neither party shall assign, transfer, or subcontract this Agreement or any of its obligations hereunder without the other party's express, prior written consent, which will not be unreasonably withheld.\" [S5]"
   },
   {
    "contract": "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
@@ -1494,7 +1494,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"This Agreement constitutes the complete and exclusive agreement between Company and Consultant concerning the work on this project, and it supersedes all other prior agreements, proposals, and representations, whether stated orally or in writing.\" [S1]"
+   "answer": "\"This Agreement constitutes the complete and exclusive agreement between Company and Consultant concerning the work on this project, and it supersedes all other prior agreements, proposals, and representations, whether stated orally or in writing.\" [S7]"
   },
   {
    "contract": "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
@@ -1574,7 +1574,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"27. Governing Law: This Agreement is subject to and shall be construed in accordance with the laws of the Commonwealth of Virginia with jurisdiction and venue in federal and Virginia courts in Alexandria and Arlington, Virginia.\" [S1]"
+   "answer": "\"27. Governing Law: This Agreement is subject to and shall be construed in accordance with the laws of the Commonwealth of Virginia with jurisdiction and venue in federal and Virginia courts in Alexandria and Arlington, Virginia.\" [S4]"
   },
   {
    "contract": "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
@@ -1598,7 +1598,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"18. Non-Assignment: This Agreement shall be between the Parties only, and does not grant rights to any other party.\" [S1] ... \"This Agreement may not be assigned by either Party without the prior written consent of the other Party.\" [S1]"
+   "answer": "\"18. Non-Assignment: This Agreement shall be between the Parties only, and does not grant rights to any other party.\" [S7] ... \"This Agreement may not be assigned by either Party without the prior written consent of the other Party.\" [S7]"
   },
   {
    "contract": "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
@@ -1622,7 +1622,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"4. Intellectual Property: The Association is the sole and exclusive owner of its name and logos, with or without accompanying words, and has the legal right to enter into this Agreement.\" [S2] ... \"Company shall not, during the period of this Agreement, or any time thereafter, challenge Association"
+   "answer": "\"4. Intellectual Property: The Association is the sole and exclusive owner of its name and logos, with or without accompanying words, and has the legal right to enter into this Agreement.\" [S13] ... \"Company shall not, during the period of this Agreement, or any time thereafter, challenge Associatio"
   },
   {
    "contract": "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
@@ -1630,7 +1630,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"4. Intellectual Property: The Association is the sole and exclusive owner of its name and logos, with or without accompanying words, and has the legal right to enter into this Agreement.\" [S2]"
+   "answer": "\"4. Intellectual Property: The Association is the sole and exclusive owner of its name and logos, with or without accompanying words, and has the legal right to enter into this Agreement.\" [S13]"
   },
   {
    "contract": "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
@@ -1662,7 +1662,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"13. Insurance: During the term of this Agreement, and before any sponsorship or promotional activities are conducted under this Agreement, Company shall obtain and maintain at its expense, Commercial General Liability Insurance coverage with an insurance carrier with a Best's rating of A+.\" [S1]"
+   "answer": "\"13. Insurance: During the term of this Agreement, and before any sponsorship or promotional activities are conducted under this Agreement, Company shall obtain and maintain at its expense, Commercial General Liability Insurance coverage with an insurance carrier with a Best's rating of A+.\" [S2]"
   },
   {
    "contract": "ONEMAINHOLDINGS,INC_02_20_2020-EX-99.D-JOINT FILING AGREEMENT",
@@ -1838,7 +1838,7 @@
    "present": true,
    "found": true,
    "grounded": false,
-   "answer": "\"(b) Employer's Liability coverage with a minimum limit of [***] provided that a Party has employees in the United States (excluding Puerto Rico).\" [S1] ... \"(c) General Liability Insurance with a minimum limit of [***] and [***] in the aggregate.\" [S1]"
+   "answer": "\"(b) Employer's Liability coverage with a minimum limit of [***] provided that a Party has employees in the United States (excluding Puerto Rico).\" [S6]"
   },
   {
    "contract": "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
@@ -2078,7 +2078,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination pursuant to Section 12.7 of this Agreement.\" [S1]"
+   "answer": "\"Either Party may terminate this Agreement, with or without cause, upon giving the other party thirty (30) days prior written notice of such termination pursuant to Section 12.7 of this Agreement.\" [S2]"
   },
   {
    "contract": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
@@ -2086,7 +2086,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"This Agreement shall be governed by the laws of the State of California, without regard to the conflicts of law provisions of any jurisdiction.\" [S1]"
+   "answer": "\"This Agreement shall be governed by the laws of the State of California, without regard to the conflicts of law provisions of any jurisdiction.\" [S3]"
   },
   {
    "contract": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
@@ -2094,7 +2094,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"IN NO EVENT SHALL COMPANY'S AGGREGATE LIABILITY ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT EXCEED THE AMOUNTS PAID BY COMPANY TO CONSULTANT UNDER THIS AGREEMENT FOR THE SERVICES, DELIVERABLES OR INVENTION GIVING RISE TO SUCH LIABILITY.\" [S1]"
+   "answer": "\"IN NO EVENT SHALL COMPANY'S AGGREGATE LIABILITY ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT EXCEED THE AMOUNTS PAID BY COMPANY TO CONSULTANT UNDER THIS AGREEMENT FOR THE SERVICES, DELIVERABLES OR INVENTION GIVING RISE TO SUCH LIABILITY.\" [S4]"
   },
   {
    "contract": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
@@ -2110,7 +2110,7 @@
    "present": true,
    "found": true,
    "grounded": false,
-   "answer": "\"Notwithstanding anything to the contrary herein, Company may assign this Agreement without Consultant's consent.\" [S1]"
+   "answer": "\"Notwithstanding anything to the contrary herein, Company may assign this Agreement without Consultant's consent.\" [S5]"
   },
   {
    "contract": "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
@@ -2214,7 +2214,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"24.2 Governing Law: This Agreement shall be governed by and construed in accordance with the laws of India and the Delhi Courts shall have exclusive jurisdiction over any legal proceedings in respect of this Agreement.\" [S1]"
+   "answer": "\"24.2 Governing Law: This Agreement shall be governed by and construed in accordance with the laws of India and the Delhi Courts shall have exclusive jurisdiction over any legal proceedings in respect of this Agreement.\" [S5]"
   },
   {
    "contract": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT",
@@ -2294,7 +2294,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"10.3 Availability of Business Records: During reasonable business hours IMPCO and MIL/MINDA will have the right to inspect, and make copies of any and all of the JVC 's business records, including but not limited to financial records, books, accounts and reports.\" [S1]"
+   "answer": "\"10.3 Availability of Business Records: During reasonable business hours IMPCO and MIL/MINDA will have the right to inspect, and make copies of any and all of the JVC 's business records, including but not limited to financial records, books, accounts and reports.\" [S11]"
   },
   {
    "contract": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT",
@@ -2318,7 +2318,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"Thereafter, this Agreement may be renewed for such periods of time and under such terms and conditions as are mutually agreed to in writing and pursuant to Section 12.7.\" [S1]"
+   "answer": "\"Thereafter, this Agreement may be renewed for such periods of time and under such terms and conditions as are mutually agreed to in writing and pursuant to Section 12.7.\" [S2]"
   },
   {
    "contract": "SEASPINEHOLDINGSCORP_10_10_2018-EX-10.1-SUPPLY AGREEMENT",
@@ -2342,7 +2342,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"This Agreement shall be construed and enforced in accordance with the laws of the State of New Jersey.\" [S1] ... \"The execution, delivery and performance of this Agreement by such party does not conflict with any agreement, instrument or understanding, oral or written, to which it is a party or by "
+   "answer": "\"This Agreement shall be construed and enforced in accordance with the laws of the State of New Jersey.\" [S4] ... \"The execution, delivery and performance of this Agreement by such party does not conflict with any agreement, instrument or understanding, oral or written, to which it is a party or by "
   },
   {
    "contract": "SEASPINEHOLDINGSCORP_10_10_2018-EX-10.1-SUPPLY AGREEMENT",
@@ -2350,7 +2350,7 @@
    "present": true,
    "found": true,
    "grounded": false,
-   "answer": "\"1.1. \"Affiliate\" means any corporation, limited liability company, person or entity that directly or indirectly controls, is controlled by, or is under common control with, a party to this Agreement.\" [S2]"
+   "answer": "\"1.1. \"Affiliate\" means any corporation, limited liability company, person or entity that directly or indirectly controls, is controlled by, or is under common control with, a party to this Agreement.\" [S16]"
   },
   {
    "contract": "SEASPINEHOLDINGSCORP_10_10_2018-EX-10.1-SUPPLY AGREEMENT",
@@ -2358,7 +2358,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"NOTWITHSTANDING THE FOREGOING, NOTHING IN THIS SECTION IS INTENDED TO LIMIT OR RESTRICT THE DAMAGES AVAILABLE FOR BREACHES OF SECTION 3.1 (GRANT OF RIGHTS), SECTION 5 (CONFIDENTIALITY PROVISIONS), OR SECTIONS 8.1 AND 8.2 (OWNERSHIP AND LICENSE).\" [S1]"
+   "answer": "\"NOTWITHSTANDING THE FOREGOING, NOTHING IN THIS SECTION IS INTENDED TO LIMIT OR RESTRICT THE DAMAGES AVAILABLE FOR BREACHES OF SECTION 3.1 (GRANT OF RIGHTS), SECTION 5 (CONFIDENTIALITY PROVISIONS), OR SECTIONS 8.1 AND 8.2 (OWNERSHIP AND LICENSE).\" [S5]"
   },
   {
    "contract": "SEASPINEHOLDINGSCORP_10_10_2018-EX-10.1-SUPPLY AGREEMENT",
@@ -2366,7 +2366,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"Neither party shall assign their respective rights under this Agreement without the prior written consent of the other party.\" [S1] ... \"Notwithstanding the foregoing, no such consent shall be required for either party to assign this Agreement (i) to an Affiliate provided the party to this Agreemen"
+   "answer": "\"Neither party shall assign their respective rights under this Agreement without the prior written consent of the other party.\" [S6] ... \"Notwithstanding the foregoing, no such consent shall be required for either party to assign this Agreement (i) to an Affiliate provided the party to this Agreemen"
   },
   {
    "contract": "SEASPINEHOLDINGSCORP_10_10_2018-EX-10.1-SUPPLY AGREEMENT",
@@ -2438,7 +2438,7 @@
    "present": false,
    "found": true,
    "grounded": false,
-   "answer": "\"1.2 \"Interim Period\" means a period of four (4) years commencing from the Effective Date of this Agreement.\" [S2]"
+   "answer": "\"1.2 \"Interim Period\" means a period of four (4) years commencing from the Effective Date of this Agreement.\" [S12]"
   },
   {
    "contract": "HERTZGLOBALHOLDINGS,INC_07_07_2016-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT",
@@ -2558,7 +2558,7 @@
    "present": true,
    "found": true,
    "grounded": true,
-   "answer": "\"HERC shall, throughout the term of this Agreement, obtain and maintain at its own cost and expense, from a qualified AAA-rated insurance company, a standard liability insurance and business interruption policy along with advertising injury 7\" [S1]"
+   "answer": "\"HERC shall, throughout the term of this Agreement, obtain and maintain at its own cost and expense, from a qualified AAA-rated insurance company, a standard liability insurance and business interruption policy along with advertising injury 7\" [S4]"
   }
  ],
  "groq/openai/gpt-oss-120b": [
