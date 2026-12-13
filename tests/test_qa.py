@@ -120,6 +120,19 @@ def test_model_says_not_found(saas_engine):
     assert not a.found and a.citations == []
 
 
+def test_keyword_only_abstains_without_matching_terms(saas_engine):
+    question = "What is the earthquake coverage?"
+    answer = saas_engine.ask(question)
+    assert not answer.found and not answer.citations and not answer.sources
+    llm = FakeLLM()
+    assert not _ask(saas_engine, llm, question).found and not llm.calls
+
+
+def test_single_chunk_keyword_match_with_negative_idf(engine):
+    engine.ingest("one.txt", b"The vendor provides earthquake coverage for all insured buildings.")
+    assert engine.ask("What is the earthquake coverage?").found
+
+
 def test_extractive_mode_cites_exact_text(saas_engine):
     a = saas_engine.ask("How long does the provider have to notify a data breach?")
     assert a.mode == "extractive" and a.found

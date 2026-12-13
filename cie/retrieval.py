@@ -135,6 +135,10 @@ class HybridIndex:
                 h.score = s
             hits = sorted(head, key=lambda h: -h.score)
             timings["rerank_ms"] = (time.perf_counter() - t) * 1000
+        elif hits and "dense" not in raw and hits[0].scores["bm25"] <= 0:
+            # Small corpora can give real keyword matches zero or negative IDF.
+            terms = set(tokenize(query))
+            hits = [h for h in hits if terms.intersection(tokenize(index_text(h.chunk)))]
         return hits[:top_k]
 
     @staticmethod

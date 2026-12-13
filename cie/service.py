@@ -133,7 +133,7 @@ class Engine:
             timings_ms=timings,
         )
 
-        if self.llm is not None and not weak:
+        if self.llm is not None and hits and not weak:
             result.mode = f"llm:{self.llm.name}"
             try:
                 out = self.llm.complete(SYSTEM_PROMPT, build_user_prompt(question, hits, filenames))
