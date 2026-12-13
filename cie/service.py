@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
@@ -227,9 +228,10 @@ class Engine:
 
         def extract(t):
             answer, cits = self._extractive(t.question, term_hits[t.key], filenames, t.anchor)
+            ids = {}
             for c in cits:
-                c.source_id = f"S{pos[c.chunk_id]}" if c.chunk_id in pos else c.chunk_id
-            return answer, cits
+                ids[c.source_id] = c.source_id = f"S{pos[c.chunk_id]}" if c.chunk_id in pos else c.chunk_id
+            return re.sub(r"\[(S\d+)\]", lambda m: f"[{ids.get(m.group(1), m.group(1))}]", answer), cits
 
         for t in TERMS:
             d = llm_terms.get(t.key) if mode != "extractive" else None
