@@ -255,3 +255,9 @@ def test_openai_compatible_retries_without_json_mode_on_json_validation_error(se
     out = llm.complete("s", "u")
     assert out.text == '{"answer": "ok"}' and len(calls) == 2 and "response_format" not in calls[1]
     assert calls[0]["reasoning_effort"] == "low"
+
+
+def test_elided_quote_checks_short_numbers():
+    text = "Payment is due within thirty (30) days of the invoice date."
+    assert locate_elided_quote("due within ... 30 ... days of the invoice", text) is not None
+    assert locate_elided_quote("due within ... 60 ... days of the invoice", text) is None
