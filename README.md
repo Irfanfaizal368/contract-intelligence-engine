@@ -1,5 +1,9 @@
 # Contract Intelligence Engine
 
+**[Try the live demo](https://contract-intelligence-engine.onrender.com)** · [Architecture](docs/ARCHITECTURE.md) · [Run locally](#quick-start)
+
+Select the SaaS sample and click **Does the agreement auto-renew?** to see the answer beside the highlighted clause. Click **report** next to the contract to review all 16 terms. The demo uses sample contracts only and may take a minute to wake up.
+
 Upload a contract and get a **risk report**: 16 key terms (renewal, notice periods, liability cap, change of control, non-compete, IP ownership…) in one table, each with the clause it came from and a risk flag. Or ask any question and get an answer that cites the exact clause, section and page.
 
 Every quote is checked against the original document before it is shown, so the tool cannot display a clause that is not in the contract.
