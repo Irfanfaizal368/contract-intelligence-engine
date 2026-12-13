@@ -23,17 +23,18 @@ license: mit
 short_description: Cited contract Q&A and risk reports, verified quotes
 ---
 
-Live demo of [Contract Intelligence Engine]({GITHUB}). Sample contracts are preloaded; uploads are
-temporary and requests are rate-limited per visitor. Code, architecture and benchmarks are on GitHub.
+Live demo of [Contract Intelligence Engine]({GITHUB}). Ask a question about a sample contract or
+generate a risk report and click a finding to inspect its source. Uploads and deletion are disabled.
+Questions may be sent to Groq; do not enter confidential information. Run locally for uploads.
 """
 
 
 def main(space_id: str) -> None:
     api = HfApi(token=os.environ["HF_TOKEN"])
-    api.create_repo(space_id, repo_type="space", space_sdk="docker", exist_ok=True)
+    api.create_repo(space_id, repo_type="space", space_sdk="docker", exist_ok=True, private=False)
     for key, value in {
         "PORT": "7860",
-        "CIE_PRELOAD_SAMPLES": "true",
+        "CIE_SAMPLES_ONLY": "true",
         "CIE_RATE_LIMIT_PER_MIN": "10",
         "CIE_TRUST_PROXY": "true",
     }.items():

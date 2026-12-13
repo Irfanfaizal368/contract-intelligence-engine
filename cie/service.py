@@ -26,7 +26,7 @@ from .qa import (
     verify_citations,
 )
 from .report import REPORT_SYSTEM_PROMPT, TERMS, build_report_prompt, risk_for
-from .retrieval import Hit, HybridIndex, index_text
+from .retrieval import Hit, HybridIndex, index_text, tokenize
 from .store import Document, Store
 
 log = logging.getLogger(__name__)
@@ -100,6 +100,10 @@ class Engine:
         t0 = time.perf_counter()
         timings: dict[str, float] = {}
         hits = self.search(question, document_ids, top_k, timings=timings)
+        # Keyword-only Q&A needs overlap even when IDF is nonpositive. Reports use their own term anchors.
+        if hits and hits[0].scores.keys() == {"bm25"} and hits[0].scores["bm25"] <= 0:
+            terms = set(tokenize(question))
+            hits = [h for h in hits if terms.intersection(tokenize(index_text(h.chunk)))]
         filenames = self._filenames()
         sources = [
             {
@@ -133,7 +137,7 @@ class Engine:
             timings_ms=timings,
         )
 
-        if self.llm is not None and not weak:
+        if self.llm is not None and hits and not weak:
             result.mode = f"llm:{self.llm.name}"
             try:
                 out = self.llm.complete(SYSTEM_PROMPT, build_user_prompt(question, hits, filenames))

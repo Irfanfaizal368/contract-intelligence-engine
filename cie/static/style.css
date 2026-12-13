@@ -6,7 +6,7 @@ h1 { font-size:18px; margin:0; } h2 { font-size:15px; margin:0 0 10px; } h3 { fo
 .status { font-size:12px; color:var(--muted); }
 main { display:grid; grid-template-columns: 260px minmax(340px, 1fr) minmax(340px, 1fr); gap:12px; padding:12px; height: calc(100vh - 54px); }
 aside, section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; overflow:auto; }
-.upload { display:block; border:1px dashed #b9b9b5; border-radius:6px; padding:14px; text-align:center; cursor:pointer; color:var(--accent); }
+.upload:not([hidden]) { display:block; border:1px dashed #b9b9b5; border-radius:6px; padding:14px; text-align:center; cursor:pointer; color:var(--accent); }
 .upload input { display:none; }
 .msg { font-size:12px; margin:6px 0; min-height:18px; } .msg.err { color:var(--err); }
 #docs { list-style:none; padding:0; margin:8px 0; }

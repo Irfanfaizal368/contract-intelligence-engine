@@ -1,5 +1,9 @@
 # Contract Intelligence Engine
 
+**[Try the live demo](https://contract-intelligence-engine.onrender.com)** · [Architecture](docs/ARCHITECTURE.md) · [Run locally](#quick-start)
+
+Select the SaaS sample and click **Does the agreement auto-renew?** to see the answer beside the highlighted clause. Click **report** next to the contract to review all 16 terms. The demo uses sample contracts only and may take a minute to wake up.
+
 Upload a contract and get a **risk report**: 16 key terms (renewal, notice periods, liability cap, change of control, non-compete, IP ownership…) in one table, each with the clause it came from and a risk flag. Or ask any question and get an answer that cites the exact clause, section and page.
 
 Every quote is checked against the original document before it is shown, so the tool cannot display a clause that is not in the contract.
@@ -7,7 +11,7 @@ Every quote is checked against the original document before it is shown, so the 
 | Measured result | Value |
 |---|---|
 | Key-terms report, 20 unseen CUAD contracts: terms found / precision | 75% / 70% offline · **87% / 87%** with GPT-OSS-20B |
-| Report time and cost per contract | ~4 s, $0 offline · ~10 s, ~$0.001 with GPT-OSS-20B on Groq |
+| Mean report time on the 20 unseen contracts | ~4 s offline · ~35 s with GPT-OSS-20B on Groq's free tier |
 | Right clause in top 10, full CUAD test set (1,243 questions) | 80% |
 | Quotes shown that are not in the contract | 0 (every quote verified) |
 | Prompt injection hidden in a contract followed or quoted | never |
@@ -45,7 +49,23 @@ CIE_GROQ_API_KEY=gsk_...           # free tier works; or CIE_OPENAI_API_KEY / CI
 
 Docker: `docker build -t cie . && docker run -p 8000:8000 --env-file .env cie`
 
-Public demo: `CIE_PRELOAD_SAMPLES=true` loads the sample contracts at startup and `CIE_RATE_LIMIT_PER_MIN=10` limits each visitor's questions, uploads and reports (429 `rate_limited`). Set `CIE_TRUST_PROXY=true` only behind a proxy you control, so visitors are told apart by `X-Forwarded-For`. `scripts/deploy_hf_space.py` deploys to a Hugging Face Docker Space with those settings.
+### Public demo on Render Free
+
+Create a Docker web service with health check `/health` and these environment variables:
+
+```text
+CIE_SAMPLES_ONLY=true
+CIE_USE_DENSE=false
+CIE_USE_RERANKER=false
+CIE_RATE_LIMIT_PER_MIN=10
+CIE_TRUST_PROXY=true
+```
+
+Set `CIE_GROQ_API_KEY` privately in Render for generated answers. Without it the demo quotes source sentences. Render supplies `PORT`. Only trust proxy headers behind a proxy that appends the client IP. Questions and reports share the per-IP limit (HTTP 429).
+
+Sample-only mode loads four bundled contracts into a fresh in-memory database and disables upload and delete routes. `CIE_PRELOAD_SAMPLES=true` alone **does not** disable writes or isolate existing data. Run locally for uploads.
+
+The free instance uses BM25 keyword search to fit in 512 MB. Render passes the two model flags at build and runtime, so the image skips model downloads. The benchmarks below use the full local retrieval stack, not the free demo.
 
 ## API
 
@@ -130,13 +150,13 @@ All numbers come from the scripts in `eval/` and are committed in `eval/results/
 | Held-out (20 contracts, 102 present terms) | Terms found (recall) | Precision | F1 | Grounded | Time / contract | Cost / contract |
 |---|---|---|---|---|---|---|
 | Offline (anchored extractive) | 0.745 | 0.704 | 0.724 | 0.667 | 4.1 s | $0 |
-| **GPT-OSS-20B on Groq** | **0.873** | **0.873** | **0.873** | **0.804** | ~10 s* | ~$0.001* |
+| **GPT-OSS-20B on Groq** | **0.873** | **0.873** | **0.873** | **0.804** | 34.95 s | not measured |
 
 - With the LLM, the report finds 87% of the key terms present and 87% of the terms it reports are really there. Every finding comes with a verified quote, and the risk flag comes from fixed rules.
 - **Weakest terms (LLM):** audit rights (recall 0.40), liability cap (0.56) and liquidated damages (2 contracts only). **Perfect:** governing law, change of control, insurance.
 - 1 of 20 reports fell back to offline mode after Groq rejected its own JSON output. The client now retries such responses once without JSON mode.
 - On the 20 development contracts, offline mode scores 0.854 recall / 0.795 precision, so the held-out drop (to 0.745 / 0.704) shows how much the offline keyword anchors were tuned to what they saw. An earlier version with GPT-OSS-120B scored 0.732 / 0.826 there. Groq's free tier (200k tokens per day) did not allow re-running 120B.
-- \*Time and cost: measured on one unthrottled report of the bundled 12-page PDF: 3,916 input + 1,028 output tokens = $0.0010 at Groq list prices, 8.5 s retrieval + 1.6 s LLM. In the benchmark, the free tier's 8k tokens/minute limit made each report wait ~28 s for its LLM call.
+- The held-out mean includes free-tier throttling (~28 s in the LLM stage). Separately, one unthrottled report on the bundled 12-page PDF took 10.1 s and used 3,916 input + 1,028 output tokens (~$0.001 at Groq list prices). This is a sample cost, not a benchmark average.
 
 ### Retrieval: CUAD test split, all 102 contracts
 

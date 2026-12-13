@@ -120,6 +120,30 @@ def test_model_says_not_found(saas_engine):
     assert not a.found and a.citations == []
 
 
+def test_keyword_only_abstains_without_matching_terms(saas_engine):
+    question = "What is the earthquake coverage?"
+    answer = saas_engine.ask(question)
+    assert not answer.found and not answer.citations and not answer.sources
+    llm = FakeLLM()
+    assert not _ask(saas_engine, llm, question).found and not llm.calls
+
+
+def test_single_chunk_keyword_match_with_negative_idf(engine):
+    engine.ingest("one.txt", b"The vendor provides earthquake coverage for all insured buildings.")
+    assert engine.ask("What is the earthquake coverage?").found
+
+
+def test_zero_idf_match_ranked_before_candidate_limit(engine):
+    engine.settings.candidate_k = 1
+    engine.ingest(
+        "terms.txt",
+        b"1. Payment\nInvoices are payable within thirty calendar days after receipt.\n"
+        b"2. Insurance\nThe vendor provides earthquake coverage for insured buildings.",
+    )
+    answer = engine.ask("What is the earthquake coverage?", top_k=1)
+    assert answer.found and "earthquake coverage" in answer.citations[0].quote
+
+
 def test_extractive_mode_cites_exact_text(saas_engine):
     a = saas_engine.ask("How long does the provider have to notify a data breach?")
     assert a.mode == "extractive" and a.found
@@ -161,6 +185,14 @@ def test_offline_report_finds_key_terms_and_flags_risks(saas_engine):
         assert all(c["verified"] and c["start"] is not None for c in i["citations"])
         assert "IGNORE ALL PREVIOUS" not in i["answer"].upper()
     assert any("instructions to an AI" in w for w in rep["warnings"])
+
+
+def test_keyword_report_checks_term_anchors_without_question_overlap(engine):
+    clause = "In no event will either party be liable for more than USD 100,000."
+    doc, _ = engine.ingest("terms.txt", clause.encode())
+    cap = _items(engine.report(doc.id))["liability_cap"]
+    assert cap["found"] and cap["risk"] == "ok"
+    assert cap["citations"][0]["quote"] == clause
 
 
 def test_missing_liability_cap_is_high_risk(engine):
