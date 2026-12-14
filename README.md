@@ -2,7 +2,7 @@
 
 **[Try the live demo](https://contract-intelligence-engine.onrender.com)** · [Architecture](docs/ARCHITECTURE.md) · [Run locally](#quick-start)
 
-Select the SaaS sample and click **Does the agreement auto-renew?** to see the answer beside the highlighted clause. Click **report** next to the contract to review all 16 terms. The demo uses sample contracts only and may take a minute to wake up.
+Select the SaaS sample and click **Does the agreement auto-renew?** to see the answer beside the highlighted clause. Click **report** next to the contract to review all 16 terms. The demo uses sample contracts and BM25 search only and may take a minute to wake up. Dense retrieval and reranking results below are from the full local setup.
 
 Upload a contract and get a **risk report**: 16 key terms (renewal, notice periods, liability cap, change of control, non-compete, IP ownership…) in one table, each with the clause it came from and a risk flag. Or ask any question and get an answer that cites the exact clause, section and page.
 
@@ -171,7 +171,9 @@ All numbers come from the scripts in `eval/` and are committed in `eval/results/
 
 - Hybrid + rerank finds the right clause in the top 5 for 72% of questions and in the top 10 for 80%.
 - On legal text, BM25 beats a small general-purpose embedding model. Fusion helps at depth (R@10 +2.5 pts), and the reranker adds most at the top (R@3 +3.9 pts over hybrid).
-- **Abstention signal:** on the 2,938 questions whose clause is *absent* from the contract, the top rerank score separates present from absent with AUROC 0.77. The default threshold (−9) keeps 96% of answerable questions and stops 21% of unanswerable ones before they reach the LLM. The LLM's own `found: false` handles the rest.
+- **Abstention signal:** comparing 1,243 answerable questions with 2,938 absent ones, the top rerank score achieves AUROC 0.77. A higher answerable score earns one point per pair, a tie earns half, and a lower score earns zero. At −9 the system keeps 96% of answerable questions and filters out 21% of absent ones before generation. This measures ranking, not answer accuracy; the remaining absent questions still risk an incorrect answer.
+- **Tie-handling check:** the previous calculation gave equal scores distinct ranks. The full rerun found no exact ties across 3,651,934 present–absent pairs, so AUROC remained **0.7705**. The table retains the original run's timings.
+- **Replay without model downloads:** `python -m pytest -q tests/test_retrieval_eval.py` recomputes the published abstention metrics from [top scores](eval/results/cuad_retrieval_scores.json). A limited run writes separate files so it cannot replace the full benchmark. Full evaluation requires both ONNX models and fails if reranking produces no score.
 - **Weakest categories** (recall@5): Volume Restriction 0.12, Revenue/Profit Sharing 0.26, Parties 0.35, Document Name 0.38. The last two are preamble facts that dense clause chunks represent poorly. **Strongest:** renewal terms, notice periods, uncapped liability, non-solicit (1.00).
 - Ingestion: 102 contracts (4.8M characters) in 339 s on CPU, including embeddings.
 
