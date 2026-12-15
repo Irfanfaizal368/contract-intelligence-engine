@@ -29,21 +29,26 @@ OUT = Path(__file__).resolve().parent / "results"
 
 
 def auroc(pos: list[float], neg: list[float]) -> float:
-    scores = np.array(pos + neg)
-    labels = np.array([1] * len(pos) + [0] * len(neg))
-    order = scores.argsort()
-    ranks = np.empty(len(scores))
-    ranks[order] = np.arange(1, len(scores) + 1)
-    return float((ranks[labels == 1].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+    """Probability a present clause outranks an absent one, with half credit for ties."""
+    if not pos or not neg or not np.isfinite(pos).all() or not np.isfinite(neg).all():
+        raise ValueError("AUROC requires finite scores from both classes")
+    negatives = np.sort(neg)
+    lower = np.searchsorted(negatives, pos, side="left")
+    lower_or_equal = np.searchsorted(negatives, pos, side="right")
+    return float((lower + lower_or_equal).mean() / (2 * len(neg)))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None, help="number of CUAD test contracts (default all 102)")
     args = ap.parse_args()
+    if args.limit is not None and args.limit < 1:
+        ap.error("--limit must be a positive integer")
 
     settings = Settings()
     engine = Engine(settings, llm=None, store=Store(":memory:"))
+    if not (engine.embedder and engine.embedder.available and engine.reranker and engine.reranker.available):
+        raise RuntimeError("Full retrieval evaluation requires the embedding and reranking models")
     contracts = load_contracts(args.limit)
 
     t = time.perf_counter()
@@ -74,8 +79,10 @@ def main():
             t = time.perf_counter()
             hits = engine.search(q.query, [doc_ids[q.contract]], top_k=10, mode=mode, timings=timings)
             elapsed = (time.perf_counter() - t) * 1000
-            if mode == "hybrid_rerank" and hits:
-                rerank_top["present" if q.gold else "absent"].append(hits[0].scores.get("rerank", 0.0))
+            if mode == "hybrid_rerank":
+                if not hits or "rerank" not in hits[0].scores:
+                    raise RuntimeError("Missing rerank score; refusing to publish a partial benchmark")
+                rerank_top["present" if q.gold else "absent"].append(hits[0].scores["rerank"])
             if not q.gold:
                 continue
             lat.append(elapsed)
@@ -122,7 +129,9 @@ def main():
         "recall@5_by_category": [{"category": k, "recall@5": r, "n": n} for r, n, k in cats],
     }
     OUT.mkdir(exist_ok=True)
-    (OUT / "cuad_retrieval.json").write_text(json.dumps(report, indent=2))
+    stem = "cuad_retrieval" if args.limit is None else f"cuad_retrieval_{args.limit}"
+    (OUT / f"{stem}_scores.json").write_text(json.dumps(rerank_top, indent=2))
+    (OUT / f"{stem}.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(abstain))
     print("worst categories:", cats[:5])
     print("best categories:", cats[-5:])
