@@ -1,22 +1,23 @@
 # Contract Intelligence Engine
 
-**[Try the live demo](https://contract-intelligence-engine.onrender.com)** · [Architecture](docs/ARCHITECTURE.md) · [Run locally](#quick-start)
+Contract reviewers need the clause behind an answer, not just a summary. This retrieval-augmented generation (RAG) API links answers to passages and flags 16 contract terms for review.
+
+**Python · FastAPI · SQLite · BM25 · ONNX Runtime · Docker**
+
+[Try sample contracts](https://contract-intelligence-engine.onrender.com/) · [Architecture](docs/ARCHITECTURE.md) · [Run locally](#quick-start) · [Evaluation](#results)
 
 Select the SaaS sample and click **Does the agreement auto-renew?** to see the answer beside the highlighted clause. Click **report** next to the contract to review all 16 terms. The demo uses sample contracts and BM25 search only and may take a minute to wake up. Dense retrieval and reranking results below are from the full local setup.
 
-Upload a contract and get a **risk report**: 16 key terms (renewal, notice periods, liability cap, change of control, non-compete, IP ownership…) in one table, each with the clause it came from and a risk flag. Or ask any question and get an answer that cites the exact clause, section and page.
-
-Every quote is checked against the original document before it is shown, so the tool cannot display a clause that is not in the contract.
+**What verification means:** the service matches quoted text to the parsed source. A real quote can still be irrelevant or misinterpreted. Check the highlighted clause before relying on an answer.
 
 | Measured result | Value |
 |---|---|
-| Key-terms report, 20 unseen CUAD contracts: terms found / precision | 75% / 70% offline · **87% / 87%** with GPT-OSS-20B |
+| [Key-terms report](eval/results/report_eval_heldout.json), 20 held-out CUAD contracts: recall / precision | 75% / 70% offline · **87% / 87%** with GPT-OSS-20B |
 | Mean report time on the 20 unseen contracts | ~4 s offline · ~35 s with GPT-OSS-20B on Groq's free tier |
-| Right clause in top 10, full CUAD test set (1,243 questions) | 80% |
-| Quotes shown that are not in the contract | 0 (every quote verified) |
-| Prompt injection hidden in a contract followed or quoted | never |
+| [Recall@10](eval/results/cuad_retrieval.json), 1,243 answerable CUAD questions | 74.3% BM25 · **79.6%** hybrid + reranking |
+| [Unverifiable model citations rejected](eval/results/qa_eval_llm_sample.json), 20-question CUAD sample | 3 of 16 proposed |
 
-![demo](docs/demo.gif)
+![Contract search and review with highlighted source passages](docs/demo.gif)
 
 **What it does**
 
@@ -26,11 +27,13 @@ Every quote is checked against the original document before it is shown, so the 
 - **Retrieves** with BM25 + local embeddings (reciprocal rank fusion) + a cross-encoder reranker.
 - **Answers** with an LLM of your choice (Groq, OpenAI, Anthropic, Gemini or local Ollama), or fully offline in extractive mode.
 - **Verifies** every quoted citation against the source text. Unverifiable citations are removed, and an answer with none left is withheld.
-- **Abstains** when the contract does not address the question.
-- **Resists prompt injection** inside contracts (the bundled sample contract contains one).
+- **Can abstain** when the evidence is weak. See the measured miss rates below.
+- **Treats document text as untrusted** and tests a bundled adversarial example.
 - **Degrades gracefully**: LLM timeouts, rate limits and malformed output fall back to extractive answers flagged `degraded: true`.
 
 ## Quick start
+
+Use Python 3.11 (the CI version). Start from the repository root. Keep sensitive documents out of hosted demos and external model calls.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
@@ -116,12 +119,19 @@ Errors always have the same shape and an `x-request-id` header:
 
 ## Architecture
 
-```
-upload ─► parse (pdf/docx/txt, page map) ─► clause chunker ─► embed (bge-small, ONNX) ─► SQLite
-                                                                                          │
-question ─► BM25 ┐                                                                        ▼
-            dense┴► RRF fusion ─► cross-encoder rerank ─► abstain? ─► LLM (JSON + quotes) ─► verify quotes ─► answer
-                                                                     └─ no key / LLM error ─► extractive ─┘
+```mermaid
+flowchart TD
+    Document[Local upload or sample] --> Parse[Parse pages and split clauses]
+    Parse --> Store[(SQLite chunks and optional embeddings)]
+    Store --> Search[BM25 or hybrid retrieval]
+    Question --> Search
+    Search --> Rank[Optional cross-encoder reranking]
+    Rank --> Gate{Enough evidence?}
+    Gate -->|No| Abstain[Withhold answer]
+    Gate -->|Yes| Answer[LLM or extractive fallback]
+    Answer --> Check{Source quotes verified?}
+    Check -->|None| Abstain
+    Check -->|Yes| Cite[Return answer and matching passages]
 ```
 
 Details, the design decisions and the full failure-handling table are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -219,7 +229,7 @@ python -m eval.report_eval --heldout     # risk report on the 20 held-out contra
 
 ## Error handling and edge cases
 
-Covered by tests (`tests/`, 45 tests, run in CI):
+The [test suite](tests/) runs in CI. With the virtual environment active, install `requirements-dev.txt` and run `python -m pytest -q`.
 
 - Unsupported extension, empty file, a `.pdf` that is not a PDF, corrupt DOCX → 415/422 with a clear message
 - Password-protected PDF, scanned PDF without a text layer (rejected with an OCR hint), partially scanned PDF (accepted, with a per-page warning)
